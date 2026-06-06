@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "PlanForge",
+  "tagline": "From idea to site plan in minutes.",
+  "logoUrl": "https://i.mscdn.ai/df384448-487b-4b39-866e-22f3e209d14f/generated-images/3ce2d925-c01d-4f90-b64b-7bac432bbddc.png?w=512",
+  "colors": {
+    "background": "#F7F4ED",
+    "text": "#0E1726",
+    "heading": "#0E1726",
+    "accent": "#2E5BFF",
+    "muted": "#2A3447"
+  },
+  "typography": {
+    "body": {
+      "family": "Inter",
+      "stylesheet": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "heading": {
+      "family": "Bricolage Grotesque",
+      "stylesheet": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap"
+    }
+  }
+}

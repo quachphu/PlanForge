@@ -1,0 +1,171 @@
+{
+  "appId": "66a275b0-ec5f-4292-9729-fa81dc34efd8",
+  "name": "PlanForge",
+  "description": "From idea to site plan in minutes. AI-powered urban planning for architects, students, contractors, and developers.",
+  "iconUrl": "https://i.mscdn.ai/df384448-487b-4b39-866e-22f3e209d14f/generated-images/3ce2d925-c01d-4f90-b64b-7bac432bbddc.png?w=512",
+  "auth": {
+    "enabled": true,
+    "methods": [
+      "email-code"
+    ],
+    "table": {
+      "name": "users",
+      "columns": {
+        "email": "email"
+      }
+    }
+  },
+  "roles": [],
+  "tables": [
+    {
+      "name": "users",
+      "path": "dist/methods/src/tables/users.ts",
+      "export": "Users"
+    },
+    {
+      "name": "projects",
+      "path": "dist/methods/src/tables/projects.ts",
+      "export": "Projects"
+    },
+    {
+      "name": "plan_generations",
+      "path": "dist/methods/src/tables/planGenerations.ts",
+      "export": "PlanGenerations"
+    }
+  ],
+  "methods": [
+    {
+      "id": "get-current-user",
+      "name": "Get Current User",
+      "path": "dist/methods/src/getCurrentUser.ts",
+      "export": "getCurrentUser"
+    },
+    {
+      "id": "update-user-profile",
+      "name": "Update User Profile",
+      "path": "dist/methods/src/updateUserProfile.ts",
+      "export": "updateUserProfile"
+    },
+    {
+      "id": "get-regional-rates",
+      "name": "Get Regional Rates",
+      "path": "dist/methods/src/getRegionalRates.ts",
+      "export": "getRegionalRates"
+    },
+    {
+      "id": "list-projects",
+      "name": "List Projects",
+      "path": "dist/methods/src/listProjects.ts",
+      "export": "listProjects"
+    },
+    {
+      "id": "get-project",
+      "name": "Get Project",
+      "path": "dist/methods/src/getProject.ts",
+      "export": "getProject"
+    },
+    {
+      "id": "create-project",
+      "name": "Create Project",
+      "path": "dist/methods/src/createProject.ts",
+      "export": "createProject"
+    },
+    {
+      "id": "update-project",
+      "name": "Update Project",
+      "path": "dist/methods/src/updateProject.ts",
+      "export": "updateProject"
+    },
+    {
+      "id": "delete-project",
+      "name": "Delete Project",
+      "path": "dist/methods/src/deleteProject.ts",
+      "export": "deleteProject"
+    },
+    {
+      "id": "duplicate-project",
+      "name": "Duplicate Project",
+      "path": "dist/methods/src/duplicateProject.ts",
+      "export": "duplicateProject"
+    },
+    {
+      "id": "generate-project-plan",
+      "name": "Generate Project Plan",
+      "path": "dist/methods/src/generateProjectPlan.ts",
+      "export": "generateProjectPlan"
+    },
+    {
+      "id": "set-project-share-enabled",
+      "name": "Set Project Share Enabled",
+      "path": "dist/methods/src/setProjectShareEnabled.ts",
+      "export": "setProjectShareEnabled"
+    },
+    {
+      "id": "save-project-thumbnail",
+      "name": "Save Project Thumbnail",
+      "path": "dist/methods/src/saveProjectThumbnail.ts",
+      "export": "saveProjectThumbnail"
+    },
+    {
+      "id": "get-shared-project",
+      "name": "Get Shared Project",
+      "path": "dist/methods/src/getSharedProject.ts",
+      "export": "getSharedProject"
+    },
+    {
+      "id": "export-project-pdf",
+      "name": "Export Project PDF",
+      "path": "dist/methods/src/exportProjectPdf.ts",
+      "export": "exportProjectPdf"
+    }
+  ],
+  "interfaces": [
+    {
+      "type": "web",
+      "path": "dist/interfaces/web/web.json"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "populated-pro-user",
+      "name": "Populated Pro User",
+      "description": "Pro user with 5 completed projects across all project types and US cities.",
+      "path": "dist/methods/.scenarios/populatedProUser.ts",
+      "export": "populatedProUser",
+      "roles": []
+    },
+    {
+      "id": "free-user-empty",
+      "name": "Free User Empty",
+      "description": "Free user with no projects (empty dashboard state).",
+      "path": "dist/methods/.scenarios/freeUserEmpty.ts",
+      "export": "freeUserEmpty",
+      "roles": []
+    },
+    {
+      "id": "free-user-at-limit",
+      "name": "Free User At Limit",
+      "description": "Free user with exactly 3 projects (tier limit hit).",
+      "path": "dist/methods/.scenarios/freeUserAtLimit.ts",
+      "export": "freeUserAtLimit",
+      "roles": []
+    },
+    {
+      "id": "generating-state",
+      "name": "Generating State",
+      "description": "User with one project currently in generating status (test the canvas skeleton).",
+      "path": "dist/methods/.scenarios/generatingState.ts",
+      "export": "generatingState",
+      "roles": []
+    },
+    {
+      "id": "error-state",
+      "name": "Error State",
+      "description": "User with one project in error status (test the retry UI).",
+      "path": "dist/methods/.scenarios/errorState.ts",
+      "export": "errorState",
+      "roles": []
+    }
+  ],
+  "openGraphShareImageUrl": "https://i.mscdn.ai/df384448-487b-4b39-866e-22f3e209d14f/generated-images/ca3fae12-809b-4875-96f3-8c6bdfab0516.png?w=1200&h=630&fit=cover&fm=jpg&q=92"
+}

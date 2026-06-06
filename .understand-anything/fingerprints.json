@@ -1,0 +1,4467 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "2daccc1e0c40d97770e3e97f46ea7cf9466f0f42",
+  "generatedAt": "2026-05-27T16:45:58.463Z",
+  "files": {
+    ".understandignore": {
+      "filePath": ".understandignore",
+      "contentHash": "abcd14a5267ef8fa3e69deb0d91c173e6d8cca0d3a5d815a8816f5353ec31eb7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": false
+    },
+    "PanoWorld-main/README.md": {
+      "filePath": "PanoWorld-main/README.md",
+      "contentHash": "4d51f3fc446d2aad30ccc483286f107b543008834af4d60460a585b44ac06900",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 202,
+      "hasStructuralAnalysis": true
+    },
+    "PanoWorld-main/configs/inference_1024_512.yaml": {
+      "filePath": "PanoWorld-main/configs/inference_1024_512.yaml",
+      "contentHash": "c14b3eb4bdc37855c67553e238cd9193f71180e5e45761db56adadee05950ee4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 55,
+      "hasStructuralAnalysis": true
+    },
+    "PanoWorld-main/configs/inference_2048_1024.yaml": {
+      "filePath": "PanoWorld-main/configs/inference_2048_1024.yaml",
+      "contentHash": "4b0de76ab8e71bd9c384ab2d2ae9d46b27c782e816032851ca1fccb140daa188",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 56,
+      "hasStructuralAnalysis": true
+    },
+    "PanoWorld-main/data_realsee3D/realsee3D_eval_12views.txt": {
+      "filePath": "PanoWorld-main/data_realsee3D/realsee3D_eval_12views.txt",
+      "contentHash": "84f963263fd39648dfcf09e178c7cd7176fe2b277812da2522245e36c694d37f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 50,
+      "hasStructuralAnalysis": false
+    },
+    "PanoWorld-main/data_realsee3D/realsee3D_eval_8views.txt": {
+      "filePath": "PanoWorld-main/data_realsee3D/realsee3D_eval_8views.txt",
+      "contentHash": "8c2257f555b9d68c5d53f6207707c02ced4bcd5dfaf5a10452716bb7633c1c16",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 50,
+      "hasStructuralAnalysis": false
+    },
+    "PanoWorld-main/data_realsee3D/test.txt": {
+      "filePath": "PanoWorld-main/data_realsee3D/test.txt",
+      "contentHash": "19cd9a053bfa79b074cc05a1b8e2b1107995cb5079719f92a3d908be62239d44",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "PanoWorld-main/dataset.py": {
+      "filePath": "PanoWorld-main/dataset.py",
+      "contentHash": "4348e703d5d75bde36aa35f4c710ee14ca0d49420566d0ac6630535c1778329a",
+      "functions": [
+        {
+          "name": "get_local_rotation_matrix",
+          "params": [
+            "x_angle",
+            "y_angle",
+            "z_angle"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "crop_and_resize",
+          "params": [
+            "target_size",
+            "fxfycxcy",
+            "square_crop"
+          ],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "resize_pano",
+          "params": [
+            "image",
+            "depth",
+            "mask",
+            "target_size"
+          ],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [
+        {
+          "name": "Dataset",
+          "methods": [
+            "__init__",
+            "__len__",
+            "process_frames",
+            "process_pano_frames",
+            "__getitem__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 284
+        }
+      ],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "random",
+          "specifiers": [
+            "random"
+          ]
+        },
+        {
+          "source": "traceback",
+          "specifiers": [
+            "traceback"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "PIL.Image",
+          "specifiers": [
+            "Image"
+          ]
+        },
+        {
+          "source": "cv2",
+          "specifiers": [
+            "cv2"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "torch.nn.functional",
+          "specifiers": [
+            "F"
+          ]
+        },
+        {
+          "source": "torch.utils.data",
+          "specifiers": [
+            "Dataset"
+          ]
+        },
+        {
+          "source": "einops",
+          "specifiers": [
+            "repeat"
+          ]
+        },
+        {
+          "source": "scipy.spatial.transform",
+          "specifiers": [
+            "R"
+          ]
+        }
+      ],
+      "exports": [
+        "get_local_rotation_matrix",
+        "crop_and_resize",
+        "resize_pano",
+        "Dataset"
+      ],
+      "totalLines": 355,
+      "hasStructuralAnalysis": true
+    },
+    "PanoWorld-main/dpt_head.py": {
+      "filePath": "PanoWorld-main/dpt_head.py",
+      "contentHash": "84931de4c64e2fcad2c4faba485724e3ce1da7fea7ac8f6501e2a78322ed7939",
+      "functions": [
+        {
+          "name": "_make_fusion_block",
+          "params": [
+            "features",
+            "size",
+            "has_residual",
+            "groups"
+          ],
+          "returnType": "nn.Module",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "_make_scratch",
+          "params": [
+            "in_shape",
+            "out_shape",
+            "groups"
+          ],
+          "returnType": "nn.Module",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "custom_interpolate",
+          "params": [
+            "x",
+            "size",
+            "scale_factor",
+            "mode",
+            "align_corners"
+          ],
+          "returnType": "torch.Tensor",
+          "exported": true,
+          "lineCount": 26
+        }
+      ],
+      "classes": [
+        {
+          "name": "DPTHead",
+          "methods": [
+            "__init__",
+            "forward",
+            "_apply_pos_embed",
+            "scratch_forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 133
+        },
+        {
+          "name": "ResidualConvUnit",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 43
+        },
+        {
+          "name": "FeatureFusionBlock",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 63
+        }
+      ],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "List",
+            "Tuple"
+          ]
+        },
+        {
+          "source": "einops",
+          "specifiers": [
+            "rearrange"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "torch.nn",
+          "specifiers": [
+            "nn"
+          ]
+        },
+        {
+          "source": "utils",
+          "specifiers": [
+            "create_uv_grid",
+            "position_grid_to_embed"
+          ]
+        }
+      ],
+      "exports": [
+        "DPTHead",
+        "_make_fusion_block",
+        "_make_scratch",
+        "ResidualConvUnit",
+        "FeatureFusionBlock",
+        "custom_interpolate"
+      ],
+      "totalLines": 317,
+      "hasStructuralAnalysis": true
+    },
+    "PanoWorld-main/infer_1024_512.sh": {
+      "filePath": "PanoWorld-main/infer_1024_512.sh",
+      "contentHash": "019120427f32a3206a37b0313b6d1f33268f01c1ae49c8a5ce9f29b6e14c9105",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": true
+    },
+    "PanoWorld-main/infer_2048_1024.sh": {
+      "filePath": "PanoWorld-main/infer_2048_1024.sh",
+      "contentHash": "7f2ce629b5e210afd79907abe815dbc631137da36cf3e35f46482dd4a4809833",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": true
+    },
+    "PanoWorld-main/inference.py": {
+      "filePath": "PanoWorld-main/inference.py",
+      "contentHash": "e94cbb8b8e212f998300c2d6aa4d22776b0aa203ce4e8406b342fe9a9f905a6a",
+      "functions": [
+        {
+          "name": "load_symbol",
+          "params": [
+            "dotted_path"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "build_dataloader",
+          "params": [
+            "config"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "build_model",
+          "params": [
+            "config",
+            "device"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "export_viewer_assets",
+          "params": [
+            "result",
+            "out_dir",
+            "sh_degree"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "run_inference",
+          "params": [
+            "config"
+          ],
+          "exported": true,
+          "lineCount": 51
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "importlib",
+          "specifiers": [
+            "importlib"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "warnings",
+          "specifiers": [
+            "warnings"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "torch.utils.data",
+          "specifiers": [
+            "DataLoader"
+          ]
+        },
+        {
+          "source": "metric_utils",
+          "specifiers": [
+            "export_results"
+          ]
+        },
+        {
+          "source": "setup",
+          "specifiers": [
+            "init_config"
+          ]
+        },
+        {
+          "source": "utils",
+          "specifiers": [
+            "export_ply_forviewer",
+            "prepare_viewer"
+          ]
+        }
+      ],
+      "exports": [
+        "load_symbol",
+        "build_dataloader",
+        "build_model",
+        "export_viewer_assets",
+        "run_inference",
+        "main"
+      ],
+      "totalLines": 130,
+      "hasStructuralAnalysis": true
+    },
+    "PanoWorld-main/metric_utils.py": {
+      "filePath": "PanoWorld-main/metric_utils.py",
+      "contentHash": "d8a8be70a310b3e8e04776c8b60d6afbdf89d68bdd43afed67a8d8cec7f1c6d3",
+      "functions": [
+        {
+          "name": "normalize_depth",
+          "params": [
+            "depth_map"
+          ],
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "export_results",
+          "params": [
+            "result",
+            "out_dir",
+            "uid"
+          ],
+          "exported": true,
+          "lineCount": 58
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "Tensor"
+          ]
+        },
+        {
+          "source": "jaxtyping",
+          "specifiers": [
+            "Float"
+          ]
+        },
+        {
+          "source": "einops",
+          "specifiers": [
+            "reduce",
+            "rearrange"
+          ]
+        },
+        {
+          "source": "skimage.metrics",
+          "specifiers": [
+            "structural_similarity"
+          ]
+        },
+        {
+          "source": "functools",
+          "specifiers": [
+            "functools"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "Image"
+          ]
+        },
+        {
+          "source": "imageio",
+          "specifiers": [
+            "imageio"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "easydict",
+          "specifiers": [
+            "edict"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "torchvision",
+          "specifiers": [
+            "torchvision"
+          ]
+        },
+        {
+          "source": "py360convert",
+          "specifiers": [
+            "py360convert"
+          ]
+        },
+        {
+          "source": "warnings",
+          "specifiers": [
+            "warnings"
+          ]
+        },
+        {
+          "source": "cv2",
+          "specifiers": [
+            "cv2"
+          ]
+        }
+      ],
+      "exports": [
+        "normalize_depth",
+        "export_results"
+      ],
+      "totalLines": 104,
+      "hasStructuralAnalysis": true
+    },
+    "PanoWorld-main/model.py": {
+      "filePath": "PanoWorld-main/model.py",
+      "contentHash": "c1db6cd27785cd4b0876cf654a55f427d1657e0d6e83c33157afa5585d16cda0",
+      "functions": [
+        {
+          "name": "_init_weights",
+          "params": [
+            "module"
+          ],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [
+        {
+          "name": "GaussianRenderer",
+          "methods": [
+            "render",
+            "forward",
+            "backward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 71
+        },
+        {
+          "name": "PanoWorldLRM",
+          "methods": [
+            "__init__",
+            "train",
+            "_init_tokenizers",
+            "_create_tokenizer",
+            "render_one",
+            "normalize_depth",
+            "forward",
+            "run_stage1",
+            "run_stage2",
+            "run_stage3",
+            "_run_transformer_block",
+            "load_ckpt"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 369
+        }
+      ],
+      "imports": [
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "nn"
+          ]
+        },
+        {
+          "source": "easydict",
+          "specifiers": [
+            "edict"
+          ]
+        },
+        {
+          "source": "einops.layers.torch",
+          "specifiers": [
+            "Rearrange"
+          ]
+        },
+        {
+          "source": "einops",
+          "specifiers": [
+            "rearrange"
+          ]
+        },
+        {
+          "source": "traceback",
+          "specifiers": [
+            "traceback"
+          ]
+        },
+        {
+          "source": "gsplat",
+          "specifiers": [
+            "rasterization"
+          ]
+        },
+        {
+          "source": "torch.nn.functional",
+          "specifiers": [
+            "F"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "transformer",
+          "specifiers": [
+            "TransformerBlock"
+          ]
+        },
+        {
+          "source": "utils",
+          "specifiers": [
+            "compute_rays_pano",
+            "compute_plucmap_pano"
+          ]
+        },
+        {
+          "source": "dpt_head",
+          "specifiers": [
+            "DPTHead"
+          ]
+        },
+        {
+          "source": "prope_custom",
+          "specifiers": [
+            "PropeDotProductAttention"
+          ]
+        }
+      ],
+      "exports": [
+        "_init_weights",
+        "GaussianRenderer",
+        "PanoWorldLRM"
+      ],
+      "totalLines": 472,
+      "hasStructuralAnalysis": true
+    },
+    "PanoWorld-main/prope_custom.py": {
+      "filePath": "PanoWorld-main/prope_custom.py",
+      "contentHash": "a9d805dfe8913db88952fbfbef863284f3ac57d00518350208913d437326411e",
+      "functions": [
+        {
+          "name": "prope_dot_product_attention",
+          "params": [
+            "q",
+            "k",
+            "v",
+            "viewmats",
+            "Ks",
+            "patches_x",
+            "patches_y",
+            "image_width",
+            "image_height",
+            "num_register_tokens",
+            "coeffs_x",
+            "coeffs_y",
+            "**kwargs"
+          ],
+          "returnType": "torch.Tensor",
+          "exported": true,
+          "lineCount": 72
+        },
+        {
+          "name": "_prepare_apply_fns",
+          "params": [
+            "head_dim",
+            "viewmats",
+            "Ks",
+            "patches_x",
+            "patches_y",
+            "image_width",
+            "image_height",
+            "coeffs_x",
+            "coeffs_y"
+          ],
+          "returnType": "Tuple[\n    Callable[[torch.Tensor], torch.Tensor],\n    Callable[[torch.Tensor], torch.Tensor],\n    Callable[[torch.Tensor], torch.Tensor],\n]",
+          "exported": true,
+          "lineCount": 97
+        },
+        {
+          "name": "_prepare_apply_fns_rope",
+          "params": [
+            "head_dim",
+            "patches_x",
+            "patches_y",
+            "image_width",
+            "image_height",
+            "coeffs_x",
+            "coeffs_y"
+          ],
+          "returnType": "Tuple[\n    Callable[[torch.Tensor], torch.Tensor],\n    Callable[[torch.Tensor], torch.Tensor],\n    Callable[[torch.Tensor], torch.Tensor],\n]",
+          "exported": true,
+          "lineCount": 33
+        },
+        {
+          "name": "_apply_tiled_projmat",
+          "params": [
+            "feats",
+            "matrix"
+          ],
+          "returnType": "torch.Tensor",
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "_rope_precompute_coeffs",
+          "params": [
+            "positions",
+            "freq_base",
+            "freq_scale",
+            "feat_dim",
+            "is_circular",
+            "max_pos"
+          ],
+          "returnType": "Tuple[torch.Tensor, torch.Tensor]",
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "_rope_apply_coeffs",
+          "params": [
+            "feats",
+            "coeffs",
+            "inverse"
+          ],
+          "returnType": "torch.Tensor",
+          "exported": true,
+          "lineCount": 32
+        },
+        {
+          "name": "_apply_block_diagonal",
+          "params": [
+            "feats",
+            "func_size_pairs"
+          ],
+          "returnType": "torch.Tensor",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "_invert_SE3",
+          "params": [
+            "transforms"
+          ],
+          "returnType": "torch.Tensor",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "_lift_K",
+          "params": [
+            "Ks"
+          ],
+          "returnType": "torch.Tensor",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "_invert_K",
+          "params": [
+            "Ks"
+          ],
+          "returnType": "torch.Tensor",
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [
+        {
+          "name": "PropeDotProductAttention",
+          "methods": [
+            "__init__",
+            "load_state_dict",
+            "forward",
+            "_precompute_and_cache_apply_fns",
+            "_apply_to_q",
+            "_apply_to_kv",
+            "_apply_to_o"
+          ],
+          "properties": [
+            "coeffs_x_0",
+            "coeffs_x_1",
+            "coeffs_y_0",
+            "coeffs_y_1"
+          ],
+          "exported": true,
+          "lineCount": 189
+        }
+      ],
+      "imports": [
+        {
+          "source": "functools",
+          "specifiers": [
+            "partial"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Callable",
+            "Optional",
+            "Tuple",
+            "List"
+          ]
+        },
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "torch.nn.functional",
+          "specifiers": [
+            "F"
+          ]
+        }
+      ],
+      "exports": [
+        "PropeDotProductAttention",
+        "prope_dot_product_attention",
+        "_prepare_apply_fns",
+        "_prepare_apply_fns_rope",
+        "_apply_tiled_projmat",
+        "_rope_precompute_coeffs",
+        "_rope_apply_coeffs",
+        "_apply_block_diagonal",
+        "_invert_SE3",
+        "_lift_K",
+        "_invert_K"
+      ],
+      "totalLines": 609,
+      "hasStructuralAnalysis": true
+    },
+    "PanoWorld-main/requirements.txt": {
+      "filePath": "PanoWorld-main/requirements.txt",
+      "contentHash": "ded52d24f819b4da69a7b2a37ccbd0de2578b1c0caaf64c572984a19956e56ba",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 17,
+      "hasStructuralAnalysis": false
+    },
+    "PanoWorld-main/setup.py": {
+      "filePath": "PanoWorld-main/setup.py",
+      "contentHash": "a45134cbb4fd3d43d04a189d1fd91e0b4f69baa74f6e8fbdeff93dee912c3468",
+      "functions": [
+        {
+          "name": "process_overrides",
+          "params": [
+            "overrides"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "init_config",
+          "params": [],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "easydict",
+          "specifiers": [
+            "edict"
+          ]
+        },
+        {
+          "source": "omegaconf",
+          "specifiers": [
+            "OmegaConf"
+          ]
+        }
+      ],
+      "exports": [
+        "process_overrides",
+        "init_config"
+      ],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "PanoWorld-main/transformer.py": {
+      "filePath": "PanoWorld-main/transformer.py",
+      "contentHash": "20ffeb966a703818eb7d0ea275c00a5bce42ffc5e34f29b2c84d01acc50f7681",
+      "functions": [
+        {
+          "name": "modulate",
+          "params": [
+            "x",
+            "shift",
+            "scale"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "run_prope_attention_by_room",
+          "params": [
+            "q",
+            "k",
+            "v",
+            "attn_fn",
+            "viewmats",
+            "room_ids",
+            "num_views"
+          ],
+          "exported": true,
+          "lineCount": 50
+        }
+      ],
+      "classes": [
+        {
+          "name": "RMSNorm",
+          "methods": [
+            "__init__",
+            "_norm",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "MLP",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "SelfAttention",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 89
+        },
+        {
+          "name": "TransformerBlock",
+          "methods": [
+            "__init__",
+            "forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "imports": [
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "torch.nn",
+          "specifiers": [
+            "nn"
+          ]
+        },
+        {
+          "source": "torch.nn.functional",
+          "specifiers": [
+            "F"
+          ]
+        },
+        {
+          "source": "einops",
+          "specifiers": [
+            "rearrange"
+          ]
+        }
+      ],
+      "exports": [
+        "modulate",
+        "RMSNorm",
+        "MLP",
+        "run_prope_attention_by_room",
+        "SelfAttention",
+        "TransformerBlock"
+      ],
+      "totalLines": 194,
+      "hasStructuralAnalysis": true
+    },
+    "PanoWorld-main/utils.py": {
+      "filePath": "PanoWorld-main/utils.py",
+      "contentHash": "c8483b097aeeebff1a5a059c094a888e9ec1b58287ac20be3f41043b1f90ac9b",
+      "functions": [
+        {
+          "name": "compute_plucmap_pano",
+          "params": [
+            "c2w",
+            "h",
+            "w"
+          ],
+          "exported": true,
+          "lineCount": 52
+        },
+        {
+          "name": "compute_rays_pano",
+          "params": [
+            "c2w",
+            "h",
+            "w"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "compute_plucmap",
+          "params": [
+            "fxfycxcy",
+            "c2w",
+            "h",
+            "w"
+          ],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "compute_rays",
+          "params": [
+            "fxfycxcy",
+            "c2w",
+            "h",
+            "w"
+          ],
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "position_grid_to_embed",
+          "params": [
+            "pos_grid",
+            "embed_dim",
+            "omega_0"
+          ],
+          "returnType": "torch.Tensor",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "make_sincos_pos_embed",
+          "params": [
+            "embed_dim",
+            "pos",
+            "omega_0"
+          ],
+          "returnType": "torch.Tensor",
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "create_uv_grid",
+          "params": [
+            "width",
+            "height",
+            "aspect_ratio",
+            "dtype",
+            "device"
+          ],
+          "returnType": "torch.Tensor",
+          "exported": true,
+          "lineCount": 44
+        },
+        {
+          "name": "export_ply_forviewer",
+          "params": [
+            "gs_params",
+            "input_masks",
+            "batch_idx",
+            "filename"
+          ],
+          "exported": true,
+          "lineCount": 108
+        },
+        {
+          "name": "focal2fov",
+          "params": [
+            "focal",
+            "pixels"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "prepare_viewer",
+          "params": [
+            "result",
+            "dirname",
+            "sh_degree"
+          ],
+          "exported": true,
+          "lineCount": 50
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "torch",
+          "specifiers": [
+            "torch"
+          ]
+        },
+        {
+          "source": "cv2",
+          "specifiers": [
+            "cv2"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "collections",
+          "specifiers": [
+            "OrderedDict"
+          ]
+        },
+        {
+          "source": "argparse",
+          "specifiers": [
+            "Namespace"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "einops",
+          "specifiers": [
+            "rearrange"
+          ]
+        },
+        {
+          "source": "plyfile",
+          "specifiers": [
+            "PlyData",
+            "PlyElement"
+          ]
+        }
+      ],
+      "exports": [
+        "compute_plucmap_pano",
+        "compute_rays_pano",
+        "compute_plucmap",
+        "compute_rays",
+        "position_grid_to_embed",
+        "make_sincos_pos_embed",
+        "create_uv_grid",
+        "export_ply_forviewer",
+        "focal2fov",
+        "prepare_viewer"
+      ],
+      "totalLines": 418,
+      "hasStructuralAnalysis": true
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "8c1e973137f4ac5b80100d6b5f4bbc9bb676eb0e5a04d4ad9e8bfcff2aa3911c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/.agents/skills/simworld-mcp/SKILL.md": {
+      "filePath": "SimWorld-Studio-main/.agents/skills/simworld-mcp/SKILL.md",
+      "contentHash": "6a4a68d677cee0d5e336f6b97e13ba349a8a22fcea599615b1fe3b9a01ba808a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 125,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/.agents/skills/simworld-ui/SKILL.md": {
+      "filePath": "SimWorld-Studio-main/.agents/skills/simworld-ui/SKILL.md",
+      "contentHash": "f68d00fe0ce7a203c1162ea3e1066700b85e307a3803b03c68ebcec75f990422",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 102,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/.claude/settings.local.json": {
+      "filePath": "SimWorld-Studio-main/.claude/settings.local.json",
+      "contentHash": "aa27f4cf8c376bf87a95e57f38a49894acbab7590c21098a1b1f0f8b4baf9a68",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 59,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/.gitmodules": {
+      "filePath": "SimWorld-Studio-main/.gitmodules",
+      "contentHash": "674d1f175c643aaa8dbc97c9dbb5531916543b4b5ab744487508d19bb2d9af94",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "SimWorld-Studio-main/.mcp.json": {
+      "filePath": "SimWorld-Studio-main/.mcp.json",
+      "contentHash": "1756238ee271b3d28dcbb185fc9a537c259246106c8df50712f3256c0302d20a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/AGENTS.md": {
+      "filePath": "SimWorld-Studio-main/AGENTS.md",
+      "contentHash": "4d0172aa765b0134a584d4f8cc58268104fb10be7cfca76a72a9705ed6b3bbdc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 250,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/INTERNAL_SETUP.md": {
+      "filePath": "SimWorld-Studio-main/INTERNAL_SETUP.md",
+      "contentHash": "89590fc1d7fa3d9f47ad71bda3208d70cf4993be00ecc345d8f2335c2461174f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 294,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/README.md": {
+      "filePath": "SimWorld-Studio-main/README.md",
+      "contentHash": "1adf914d99392fb128b946d3ea1a5c70ec668c52633c6bb43be95f36298dd39c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 374,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/SimWorld-Studio-Mac.sh": {
+      "filePath": "SimWorld-Studio-main/SimWorld-Studio-Mac.sh",
+      "contentHash": "90fdb182d49785fd0fd24d0609a071b45e0591f3d61ad16ed607ee5d459183c8",
+      "functions": [
+        {
+          "name": "cleanup",
+          "params": [],
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 105,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/SimWorld-Studio.bat": {
+      "filePath": "SimWorld-Studio-main/SimWorld-Studio.bat",
+      "contentHash": "9d8fe234785d39f279ed8937757c4403b9384dc4174a235a3727933cfa7e503f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 323,
+      "hasStructuralAnalysis": false
+    },
+    "SimWorld-Studio-main/SimWorld-Studio.ps1": {
+      "filePath": "SimWorld-Studio-main/SimWorld-Studio.ps1",
+      "contentHash": "b22a2c77f99a8b4e43201d3949014cdd073efdae1acc864124da67b53492e195",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 333,
+      "hasStructuralAnalysis": false
+    },
+    "SimWorld-Studio-main/SimWorld-Studio.sh": {
+      "filePath": "SimWorld-Studio-main/SimWorld-Studio.sh",
+      "contentHash": "f6b45a6636317956f781ad0363368f933a3dbceb75774612aec897a73805c807",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 140,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/SimWorld_Studio.ipynb": {
+      "filePath": "SimWorld-Studio-main/SimWorld_Studio.ipynb",
+      "contentHash": "ed4dbbd390ea5497235572ac6c04d5b559aaf3aa08215245d79fd77e767d5931",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 244,
+      "hasStructuralAnalysis": false
+    },
+    "SimWorld-Studio-main/build.sh": {
+      "filePath": "SimWorld-Studio-main/build.sh",
+      "contentHash": "481b5212b0110477d5e51cf003eb71c23effd8093f47133e0e46795dcd21aba9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 154,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/docs/design/README.md": {
+      "filePath": "SimWorld-Studio-main/docs/design/README.md",
+      "contentHash": "0f17c14464b1e8f5dd89b045746806dbee3b032e94afbf279137c53821f3d3b0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/docs/product/api_contract.md": {
+      "filePath": "SimWorld-Studio-main/docs/product/api_contract.md",
+      "contentHash": "d07ee8ec3dab43b1d0bd84a0455d666cfb022d0106432d0396dc9ff9693eb0bf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 303,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/docs/product/architecture.md": {
+      "filePath": "SimWorld-Studio-main/docs/product/architecture.md",
+      "contentHash": "8019030125a5492192d4e3df52e3bca60e1b9929dd8f0f7b52a1cd91f5c6e516",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 277,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/docs/product/codex_tasks.md": {
+      "filePath": "SimWorld-Studio-main/docs/product/codex_tasks.md",
+      "contentHash": "5c19158a59bcba5f84e7e6a86b581161e886e38122c90e421432b0bd9cd9f4dc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 194,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/docs/product/completion_status.md": {
+      "filePath": "SimWorld-Studio-main/docs/product/completion_status.md",
+      "contentHash": "423e5b770170d00ac6bbbd8a34c6baaca3c39b0939f048daec1427c0e7e0a6ab",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 275,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/docs/product/ui_modes.md": {
+      "filePath": "SimWorld-Studio-main/docs/product/ui_modes.md",
+      "contentHash": "feaf2cec86e124c7cad84b511b7632645b4a6e16e852e5a8d303aca1136b0f93",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 251,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/grab_depth.py": {
+      "filePath": "SimWorld-Studio-main/grab_depth.py",
+      "contentHash": "6169104611a8447220fe71aefa468121987d1d6b15ed21acc40d8d99c7cf7494",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "io",
+          "specifiers": [
+            "io"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "gym_env.ucv_client",
+          "specifiers": [
+            "UCVClient",
+            "UCVError"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 61,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/l3_skills.json": {
+      "filePath": "SimWorld-Studio-main/l3_skills.json",
+      "contentHash": "ce7bb760493d842b03bd7b777ac1c459efbb533a3d2eeaa9be0397cc47a0cad5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/package_simworld_minimal.sh": {
+      "filePath": "SimWorld-Studio-main/package_simworld_minimal.sh",
+      "contentHash": "6f741d4e68ed2feff4d9eaf9efa5475d4109c22cb914ac70feff2b47868d9f01",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 305,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/MANIFEST.in": {
+      "filePath": "SimWorld-Studio-main/packaging/MANIFEST.in",
+      "contentHash": "9e48ed8ca493a75ff06b9fa4613b167fc2ca49d4c4420e1e326794a0168dda50",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "SimWorld-Studio-main/packaging/pyproject.toml": {
+      "filePath": "SimWorld-Studio-main/packaging/pyproject.toml",
+      "contentHash": "781969e957be77e68334af741101b6f35c046eb05729a122475cf44310555a4f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/setup.py": {
+      "filePath": "SimWorld-Studio-main/packaging/setup.py",
+      "contentHash": "76189f7511a9eb8dab0ccaf022097f598fa32c3026ce2c2174ea7e7c3fccc71e",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "setuptools",
+          "specifiers": [
+            "setup"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/__init__.py": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/__init__.py",
+      "contentHash": "4bf067a9c7529e81df504fc70ddb6abaf9080f1aeb82b6b727e7d891b41e224b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/config/arena_default.yaml": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/config/arena_default.yaml",
+      "contentHash": "e960d30084036a228a6e795355d68deed6800df23ff998e814741848985ccf90",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/launcher.py": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/launcher.py",
+      "contentHash": "2386614a018a51c15547df2e4dd049ed831f6e51bbb88958665bded7769a76cd",
+      "functions": [
+        {
+          "name": "get_package_dir",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "find_node",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "check_claude_auth",
+          "params": [],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "detect_gpu",
+          "params": [],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "get_server_ip",
+          "params": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "is_local_machine",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "wait_for_port",
+          "params": [
+            "port",
+            "host",
+            "timeout"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "normalize_map_path",
+          "params": [
+            "map_path"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "setup_workspace",
+          "params": [
+            "workspace",
+            "pkg_dir"
+          ],
+          "exported": true,
+          "lineCount": 91
+        },
+        {
+          "name": "generate_mcp_config",
+          "params": [
+            "workspace",
+            "ue_host",
+            "ue_port"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "find_simworld_binary",
+          "params": [
+            "binary_path"
+          ],
+          "exported": true,
+          "lineCount": 32
+        },
+        {
+          "name": "find_ue_project",
+          "params": [
+            "ue_root_path"
+          ],
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "start_server",
+          "params": [
+            "args"
+          ],
+          "exported": true,
+          "lineCount": 283
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 32
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "shutil",
+          "specifiers": [
+            "shutil"
+          ]
+        },
+        {
+          "source": "signal",
+          "specifiers": [
+            "signal"
+          ]
+        },
+        {
+          "source": "socket",
+          "specifiers": [
+            "socket"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": ".",
+          "specifiers": [
+            "__version__"
+          ]
+        }
+      ],
+      "exports": [
+        "get_package_dir",
+        "find_node",
+        "check_claude_auth",
+        "detect_gpu",
+        "get_server_ip",
+        "is_local_machine",
+        "wait_for_port",
+        "normalize_map_path",
+        "setup_workspace",
+        "generate_mcp_config",
+        "find_simworld_binary",
+        "find_ue_project",
+        "start_server",
+        "main"
+      ],
+      "totalLines": 616,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/server/agents.js": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/server/agents.js",
+      "contentHash": "fe0e00588e32aa7ae7051c34cb8eabc09b26fe90256f55126c2a916f24fa8f0b",
+      "functions": [],
+      "classes": [
+        {
+          "name": "AgentManager",
+          "methods": [
+            "constructor",
+            "list",
+            "listEnabled",
+            "get",
+            "register",
+            "toggleEnabled",
+            "pickBattlePair",
+            "runAgent",
+            "runBattle",
+            "_runClaudeCode",
+            "_runCodex",
+            "_findRecentScreenshots",
+            "_save",
+            "_load"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/server/arena.js": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/server/arena.js",
+      "contentHash": "35fa2b2e74043b67c5e2c5f8de8be4b4be2539bb65978ff671db7f0c2c6192e3",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ArenaManager",
+          "methods": [
+            "constructor",
+            "createBattle",
+            "submitSceneForBattle",
+            "vote",
+            "getBattle",
+            "listBattles",
+            "_ensureRating",
+            "_updateRatings",
+            "getLeaderboard",
+            "addToGallery",
+            "listGallery",
+            "getGalleryScene",
+            "_save",
+            "_load",
+            "_loadJsonFile"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/server/assets.json": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/server/assets.json",
+      "contentHash": "6c30927068c59df8cd16019dfe39e9146e5f2c6559d747ca4a9db76d57a4708f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 74,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/server/generate-thumbnails.js": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/server/generate-thumbnails.js",
+      "contentHash": "16c1d9aca8e5150eee769bd1f701b717ed53c921cf24f20f2b81bbb145aae514",
+      "functions": [
+        {
+          "name": "ueCommandOnce",
+          "params": [
+            "type",
+            "params"
+          ],
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "sleep",
+          "params": [
+            "ms"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "ueCommand",
+          "params": [
+            "type",
+            "params"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "captureAsset",
+          "params": [
+            "id",
+            "assetPath",
+            "cat"
+          ],
+          "exported": false,
+          "lineCount": 142
+        },
+        {
+          "name": "waitForUE",
+          "params": [],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 158
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 374,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/server/index.js": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/server/index.js",
+      "contentHash": "0b7effc9713b1543ffb84196dd1b34695b9a9f904c8061ae208acd4efc37c26d",
+      "functions": [
+        {
+          "name": "getLogFilePath",
+          "params": [],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "logToFile",
+          "params": [
+            "s",
+            "e"
+          ],
+          "exported": false,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 120,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/server/index.js.bak": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/server/index.js.bak",
+      "contentHash": "b9d61e42753c6e5d7d587ac6a3e7e637158235e061ebbb04aceaa2e4e94eea13",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 119,
+      "hasStructuralAnalysis": false
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/server/mcp-server.js": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/server/mcp-server.js",
+      "contentHash": "371ec24652590969bd68136c08cfead24904f2836f9c234777bf6ba733085846",
+      "functions": [
+        {
+          "name": "ueCommand",
+          "params": [
+            "e",
+            "t"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "processQueue",
+          "params": [],
+          "exported": false,
+          "lineCount": 2
+        },
+        {
+          "name": "toolSpawnBlueprintActor",
+          "params": [],
+          "exported": false,
+          "lineCount": 23
+        },
+        {
+          "name": "toolSpawnActor",
+          "params": [],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "toolDeleteActor",
+          "params": [],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "toolDeleteAllSpawned",
+          "params": [],
+          "exported": false,
+          "lineCount": 36
+        },
+        {
+          "name": "toolGetActors",
+          "params": [],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "toolFindActors",
+          "params": [],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "toolSetActorTransform",
+          "params": [],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "toolTakeScreenshot",
+          "params": [],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "toolSetCamera",
+          "params": [],
+          "exported": false,
+          "lineCount": 66
+        },
+        {
+          "name": "toolExecutePython",
+          "params": [],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "toolListAssets",
+          "params": [],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "toolSetupEnvironment",
+          "params": [],
+          "exported": false,
+          "lineCount": 81
+        },
+        {
+          "name": "sendResponse",
+          "params": [
+            "e",
+            "t"
+          ],
+          "exported": false,
+          "lineCount": 2
+        },
+        {
+          "name": "sendError",
+          "params": [
+            "e",
+            "t",
+            "s"
+          ],
+          "exported": false,
+          "lineCount": 2
+        },
+        {
+          "name": "handleRequest",
+          "params": [
+            "e"
+          ],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 219,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/server/package.json": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/server/package.json",
+      "contentHash": "6cf02297c98d53babd5c306c58e5c7c546209d79b5aee10cb366e01b55228c86",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/server/scenes.js": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/server/scenes.js",
+      "contentHash": "7f860018af9f0b7c7a3b4dbd2090561bb13b85557bd67d5bc754caeec4b86d10",
+      "functions": [],
+      "classes": [
+        {
+          "name": "SceneManager",
+          "methods": [
+            "constructor",
+            "save",
+            "load",
+            "list",
+            "delete",
+            "getThumbnailPath"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/server/skills.js": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/server/skills.js",
+      "contentHash": "02361100b572b1e897a413ddfd96de2d4af7be20d05446aa726df9e87566b059",
+      "functions": [],
+      "classes": [
+        {
+          "name": "SkillRegistry",
+          "methods": [
+            "constructor",
+            "_loadBuiltin",
+            "_loadCustom",
+            "_loadFromDir",
+            "_parseSkillFile",
+            "_parseYaml",
+            "get",
+            "list",
+            "search",
+            "compose",
+            "_resolveDeps",
+            "validate",
+            "reload"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 7
+        }
+      ],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/skills/builtin/building_placement.md": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/skills/builtin/building_placement.md",
+      "contentHash": "e38f4a4e2879befbc5199062e0dcd611ae0d574c13e446c9b68b3503e4669cd9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 75,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/skills/builtin/city_layout.md": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/skills/builtin/city_layout.md",
+      "contentHash": "c0d9673f8a540fbf693d5151657fad916f2ff429da6e650434f8c2f733ccd82c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 60,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/skills/builtin/screenshot_tour.md": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/skills/builtin/screenshot_tour.md",
+      "contentHash": "5f64f302a083b51d683421e284ebc1dfc10f53b7343ca9a602f30617029290df",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/skills/builtin/street_furniture.md": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/skills/builtin/street_furniture.md",
+      "contentHash": "7dfe4ffa04b544921e6c7b5e4b97a7a5a19412eb64542902d484f83b9a1d6c76",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 83,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/skills/builtin/weather_mood.md": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/skills/builtin/weather_mood.md",
+      "contentHash": "ba877f9451117401f3c13eb5b00f3dc56581463cf6963d8eb3a3bfc6fec8b94c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 96,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/packaging/simworld_arena/version.py": {
+      "filePath": "SimWorld-Studio-main/packaging/simworld_arena/version.py",
+      "contentHash": "979e4d9bbe289d103e40c124b21c3c48192cebec2b1f524ef5c72a258cefbb52",
+      "functions": [
+        {
+          "name": "get_installed_version",
+          "params": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "check_for_updates",
+          "params": [
+            "quiet"
+          ],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "auto_update",
+          "params": [],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "urllib.request",
+          "specifiers": [
+            "urllib.request"
+          ]
+        },
+        {
+          "source": "urllib.error",
+          "specifiers": [
+            "urllib.error"
+          ]
+        }
+      ],
+      "exports": [
+        "get_installed_version",
+        "check_for_updates",
+        "auto_update"
+      ],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/patch_server.js": {
+      "filePath": "SimWorld-Studio-main/patch_server.js",
+      "contentHash": "195c51f4fcd20ef786c3b764dfb0026a8fcac4c77c938ef0d87b9abeaf473434",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 52,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/static_scene_eval/README.md": {
+      "filePath": "SimWorld-Studio-main/static_scene_eval/README.md",
+      "contentHash": "1eac75dab575764b507968a02aae4fe32ce4f3e956b8b68378e642bd43caf7a2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 281,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/static_scene_eval/anthropic_proxy.py": {
+      "filePath": "SimWorld-Studio-main/static_scene_eval/anthropic_proxy.py",
+      "contentHash": "469e16ff04959ea9d7d7e70ae0883119b3aeeb0f8904e5945d0e1fd3393a9097",
+      "functions": [
+        {
+          "name": "anthropic_to_openai",
+          "params": [
+            "body"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 128
+        },
+        {
+          "name": "openai_to_anthropic",
+          "params": [
+            "resp",
+            "model"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 55
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [
+        {
+          "name": "ThreadingHTTPServer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "ProxyHandler",
+          "methods": [
+            "log_message",
+            "do_POST",
+            "do_GET",
+            "_handle_messages",
+            "_sse"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 161
+        }
+      ],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "http.server",
+          "specifiers": [
+            "HTTPServer",
+            "BaseHTTPRequestHandler"
+          ]
+        },
+        {
+          "source": "socketserver",
+          "specifiers": [
+            "ThreadingMixIn"
+          ]
+        },
+        {
+          "source": "urllib.request",
+          "specifiers": [
+            "urllib.request"
+          ]
+        },
+        {
+          "source": "urllib.error",
+          "specifiers": [
+            "urllib.error"
+          ]
+        }
+      ],
+      "exports": [
+        "ThreadingHTTPServer",
+        "anthropic_to_openai",
+        "openai_to_anthropic",
+        "ProxyHandler",
+        "main"
+      ],
+      "totalLines": 430,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/static_scene_eval/base_scenes/.gitkeep": {
+      "filePath": "SimWorld-Studio-main/static_scene_eval/base_scenes/.gitkeep",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "SimWorld-Studio-main/static_scene_eval/evaluate_all.py": {
+      "filePath": "SimWorld-Studio-main/static_scene_eval/evaluate_all.py",
+      "contentHash": "f476eac123d83a1d4709ee85cadf4e7eeadc286c7df63827039894cb9bed19bf",
+      "functions": [
+        {
+          "name": "classify",
+          "params": [
+            "class_name"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "get_actors",
+          "params": [
+            "sg"
+          ],
+          "returnType": "list",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "metric_cnt",
+          "params": [
+            "actors",
+            "prompt"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 38
+        },
+        {
+          "name": "metric_div",
+          "params": [
+            "actors"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "metric_col",
+          "params": [
+            "actors"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "metric_grav",
+          "params": [
+            "actors"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "metric_oob",
+          "params": [
+            "actors"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "metric_pres",
+          "params": [
+            "before_actors",
+            "after_actors"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "metric_ecnt",
+          "params": [
+            "before_actors",
+            "after_actors",
+            "edit_instruction"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "run_vlm_eval",
+          "params": [
+            "rubric",
+            "prompt",
+            "screenshots",
+            "scene_graph",
+            "reference_image",
+            "before_screenshots",
+            "edit_instruction"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 74
+        },
+        {
+          "name": "evaluate_setting1",
+          "params": [
+            "folder",
+            "prompt",
+            "difficulty"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "evaluate_setting2",
+          "params": [
+            "folder",
+            "prompt",
+            "ref_image",
+            "difficulty"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "evaluate_setting3",
+          "params": [
+            "after_folder",
+            "before_folder",
+            "edit_instruction",
+            "difficulty"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 85
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "collections",
+          "specifiers": [
+            "Counter"
+          ]
+        }
+      ],
+      "exports": [
+        "classify",
+        "get_actors",
+        "metric_cnt",
+        "metric_div",
+        "metric_col",
+        "metric_grav",
+        "metric_oob",
+        "metric_pres",
+        "metric_ecnt",
+        "run_vlm_eval",
+        "evaluate_setting1",
+        "evaluate_setting2",
+        "evaluate_setting3",
+        "main"
+      ],
+      "totalLines": 553,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/static_scene_eval/mcp.json.example": {
+      "filePath": "SimWorld-Studio-main/static_scene_eval/mcp.json.example",
+      "contentHash": "70b5958e78b8260585fb81638adb5c06e3f96749b927226396a502ebd04fb105",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "SimWorld-Studio-main/static_scene_eval/ref_images/.gitkeep": {
+      "filePath": "SimWorld-Studio-main/static_scene_eval/ref_images/.gitkeep",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "SimWorld-Studio-main/static_scene_eval/run_eval.py": {
+      "filePath": "SimWorld-Studio-main/static_scene_eval/run_eval.py",
+      "contentHash": "0310f0b4567b5d0afea8ba53fb6a4130e976a1f7d65e4a33f2fc58cdc739f0b7",
+      "functions": [
+        {
+          "name": "build_system_prompt",
+          "params": [
+            "background_map",
+            "verify_enabled",
+            "is_vllm"
+          ],
+          "exported": true,
+          "lineCount": 47
+        },
+        {
+          "name": "check_ue",
+          "params": [
+            "port"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "run_agent",
+          "params": [
+            "agent_name",
+            "prompt",
+            "output_dir",
+            "timeout",
+            "run_label"
+          ],
+          "exported": true,
+          "lineCount": 162
+        },
+        {
+          "name": "export_scene",
+          "params": [
+            "export_dir",
+            "server_port"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "run_single",
+          "params": [
+            "agent_name",
+            "setting",
+            "difficulty",
+            "results_dir",
+            "background_map",
+            "verify_enabled",
+            "timeout",
+            "skip_eval"
+          ],
+          "exported": true,
+          "lineCount": 62
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 84
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "shutil",
+          "specifiers": [
+            "shutil"
+          ]
+        },
+        {
+          "source": "socket",
+          "specifiers": [
+            "socket"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime",
+            "timezone"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "collections",
+          "specifiers": [
+            "Counter"
+          ]
+        }
+      ],
+      "exports": [
+        "build_system_prompt",
+        "check_ue",
+        "run_agent",
+        "export_scene",
+        "run_single",
+        "main"
+      ],
+      "totalLines": 573,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/test_map_scene_graph.json": {
+      "filePath": "SimWorld-Studio-main/test_map_scene_graph.json",
+      "contentHash": "4896d191652f06802aecc67cd454c682cd35c83ad96f5cb3652db9b2f8c9c976",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 548,
+      "hasStructuralAnalysis": true
+    },
+    "SimWorld-Studio-main/version.json": {
+      "filePath": "SimWorld-Studio-main/version.json",
+      "contentHash": "2f80473efadd59fb4c4b1bcbbbc6fc6b7da47a027c5567969398e0f9a025ece6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/.claude-plugin/marketplace.json": {
+      "filePath": "Understand-Anything/.claude-plugin/marketplace.json",
+      "contentHash": "a123e511e618c458fb550401ae0b4e366173bcc0d51bcb363656fdc22793e5bd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/.claude-plugin/plugin.json": {
+      "filePath": "Understand-Anything/.claude-plugin/plugin.json",
+      "contentHash": "02d1c467192d2765f7a453edc01f41130deaba82817c922e471e97f8ea95850e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/.copilot-plugin/plugin.json": {
+      "filePath": "Understand-Anything/.copilot-plugin/plugin.json",
+      "contentHash": "4a26d7fefedd245a65df9b967f0c38b71f53721e4e2236609e0ed48239b95e14",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/.cursor-plugin/plugin.json": {
+      "filePath": "Understand-Anything/.cursor-plugin/plugin.json",
+      "contentHash": "a003572c2c438287f22c661b10f022236f52e17a354796e59651a1e6b96a2507",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/.github/FUNDING.yml": {
+      "filePath": "Understand-Anything/.github/FUNDING.yml",
+      "contentHash": "b59527c8a5c21d84680addce4ef65f379b18aa84851185ccba94e93794314b70",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/.github/workflows/ci.yml": {
+      "filePath": "Understand-Anything/.github/workflows/ci.yml",
+      "contentHash": "415ae7a7a8ab58e05806f233ff04ef0f750204aab8aa5647586018a6b36bb8b8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 37,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/.github/workflows/deploy-homepage.yml": {
+      "filePath": "Understand-Anything/.github/workflows/deploy-homepage.yml",
+      "contentHash": "f8bb0cd50a6ce8a998d775298ef47d75b374461722767c2d7996a7ab29f50521",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 69,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/.npmrc": {
+      "filePath": "Understand-Anything/.npmrc",
+      "contentHash": "24cade6ac50ff12fc176817d9d9fd9fcc4662a970516aad401a3a08b8411bb6b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "Understand-Anything/.understandignore": {
+      "filePath": "Understand-Anything/.understandignore",
+      "contentHash": "b7573dfe27c36a7fbf80e7f0fd87e5e58e9c7b9b16c098aeffa886cae6f71016",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "Understand-Anything/CLAUDE.md": {
+      "filePath": "Understand-Anything/CLAUDE.md",
+      "contentHash": "a3ca7e9f218d0efff1a7c8ef6622f5c255b943fb407244f44f97b3c7b54dea42",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 99,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/CONTRIBUTING.md": {
+      "filePath": "Understand-Anything/CONTRIBUTING.md",
+      "contentHash": "7aeb30e9872e05b161de791e177a9ea70386441d9da15c2837e06c5cb0574de8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 275,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/README.md": {
+      "filePath": "Understand-Anything/README.md",
+      "contentHash": "ebec9c27cb1b7e9f72e80f7253141ab5d19ebba235224829d827e47660479cfe",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 349,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/READMEs/README.es-ES.md": {
+      "filePath": "Understand-Anything/READMEs/README.es-ES.md",
+      "contentHash": "5aec3d69c86cade4c537fa9a5d82df14f3674cb1089fcca41fc93b13fe3521c8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 345,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/READMEs/README.ja-JP.md": {
+      "filePath": "Understand-Anything/READMEs/README.ja-JP.md",
+      "contentHash": "121f615bfdac79eca245ad25e7d112d81f7716ca29887013fe80e2c39191b0b5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 346,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/READMEs/README.ko-KR.md": {
+      "filePath": "Understand-Anything/READMEs/README.ko-KR.md",
+      "contentHash": "19b75057e39cd45aec08b4ec9141288946153e8a8b869159b3cd0f1434ebe07e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 345,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/READMEs/README.ru-RU.md": {
+      "filePath": "Understand-Anything/READMEs/README.ru-RU.md",
+      "contentHash": "6ba791022c8332d89ca797e6f51ac165c9f03903c8add4f49dc51ba5d3b44c27",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 346,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/READMEs/README.tr-TR.md": {
+      "filePath": "Understand-Anything/READMEs/README.tr-TR.md",
+      "contentHash": "68c5d3cb7d8db649f4becddf99adfba10de4f3c2822fd413a2485f17ae52698f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 346,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/READMEs/README.zh-CN.md": {
+      "filePath": "Understand-Anything/READMEs/README.zh-CN.md",
+      "contentHash": "9b9fd96d8ec8fa37207d75ddce4a508e0ae9a623dd1035549a2fe9a582825085",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 345,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/READMEs/README.zh-TW.md": {
+      "filePath": "Understand-Anything/READMEs/README.zh-TW.md",
+      "contentHash": "677813d90fa2372846f44bf91545ee7ee1d6a24672cdd51eb14b3a4eed40baea",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 345,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-03-14-phase1-implementation.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-03-14-phase1-implementation.md",
+      "contentHash": "3178fc1d11740b1c551a853b4889788d6f5ed6156baad8596f972b7aaa837870",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2470,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-03-14-phase2-implementation.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-03-14-phase2-implementation.md",
+      "contentHash": "77eb7398739a3e55daeabb5e5dcd829d022bc88908ec873388d8f747659920e7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1848,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-03-14-phase3-implementation.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-03-14-phase3-implementation.md",
+      "contentHash": "386e20a99f5507c5bf5c5cca9ea9bd1f88e11b4ca6545b345caee4210a7e1900",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1659,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-03-14-phase4-implementation.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-03-14-phase4-implementation.md",
+      "contentHash": "fd3e1e3144a1410c14bfae0ae953bd513991e7b64b14d24994f7fa481c803c92",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1873,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-03-15-homepage-implementation.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-03-15-homepage-implementation.md",
+      "contentHash": "f307645b2d0bae653835f160b5a0130d458c9c242e77a36d7169cfdca6bf46df",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1239,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-03-18-multi-platform-simple-implementation.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-03-18-multi-platform-simple-implementation.md",
+      "contentHash": "ef947f83fac36f4bf2ca79bac84ce92ccb31a4f489e69b134a8f9901a54d6cfb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 561,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-03-21-language-agnostic-plan.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-03-21-language-agnostic-plan.md",
+      "contentHash": "d2da39b7bdb156cd1865749757ab4a1c55bee58b6547d57ccecbfcb282155471",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1393,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-03-25-dashboard-robustness-impl.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-03-25-dashboard-robustness-impl.md",
+      "contentHash": "c5be35433c8ce38c61c1f39f095d16da1450451e4b68f6e61f4cca6051848a21",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1278,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-03-25-dashboard-robustness-plan.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-03-25-dashboard-robustness-plan.md",
+      "contentHash": "ddeb7bd96b066b10c6b59a61a5d8819626ccac840e0ce6dc4d9450099237083b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 150,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-03-26-theme-system-implementation.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-03-26-theme-system-implementation.md",
+      "contentHash": "4901c4c73e92df84ca43f22fe505c4e0fd8c0716932b15232f549ded252d2bd3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1167,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-03-27-token-reduction-impl.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-03-27-token-reduction-impl.md",
+      "contentHash": "1b1a23a19f7e39385dd8d008835b709d605f9a22b3462e20ff26055f4fa364f4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 972,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-03-28-understand-anything-extension-impl.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-03-28-understand-anything-extension-impl.md",
+      "contentHash": "47a2f78e54e5640f26a4c223568c67b7c7c7ee3685529e83df902f4204f1b08d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1427,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-03-29-homepage-update-impl.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-03-29-homepage-update-impl.md",
+      "contentHash": "309a1ffdf2794553ca707acf0190bcd64c97b6554b761312f42517e75cfa6246",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 139,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-04-01-business-domain-knowledge-impl.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-04-01-business-domain-knowledge-impl.md",
+      "contentHash": "61255644fb532e9c2bada60311168008fe24f8556a6e4b8b50fe2c7cb5160080",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1785,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-04-09-understand-knowledge.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-04-09-understand-knowledge.md",
+      "contentHash": "e2b6b170f8b400e631c549f5d24ab771accf2b602aa53ae75ab5b8fa8da72f5b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1741,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-04-10-understandignore-impl.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-04-10-understandignore-impl.md",
+      "contentHash": "d4b31dac32d738ce9653b6db95e38d991fe150ee79efe5e23523f7724ff99fee",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 777,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-04-15-language-extractors-impl.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-04-15-language-extractors-impl.md",
+      "contentHash": "794fbf1c57ecc2e272ce4d3052daf4f337f0132ea050036bd661d1f63554d2bc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 857,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-05-03-graph-layout-scaling.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-05-03-graph-layout-scaling.md",
+      "contentHash": "7868eedf89518a468799abdbe9bcce9263e516e6716b9f3d875dc924f992655a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2305,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/plans/2026-05-24-semantic-batching-and-output-chunking-impl.md": {
+      "filePath": "Understand-Anything/docs/superpowers/plans/2026-05-24-semantic-batching-and-output-chunking-impl.md",
+      "contentHash": "139f5890892ac1887a0720420beadf2d61361b2b6660bccadd04e2fa44674c0c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2354,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/specs/2026-03-14-understand-anything-design.md": {
+      "filePath": "Understand-Anything/docs/superpowers/specs/2026-03-14-understand-anything-design.md",
+      "contentHash": "1ddfdbb2649cae18c390375658c42b4220d42d8bcf7aa7e36659fadf3a649775",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 269,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/specs/2026-03-15-homepage-design.md": {
+      "filePath": "Understand-Anything/docs/superpowers/specs/2026-03-15-homepage-design.md",
+      "contentHash": "16f40987a3a3bd0896512f914a6181395fda843bffa6949ea6efae3d089b96a3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 84,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/specs/2026-03-18-multi-platform-simple-design.md": {
+      "filePath": "Understand-Anything/docs/superpowers/specs/2026-03-18-multi-platform-simple-design.md",
+      "contentHash": "0d2a8bf32114e3fec8d9fb14256126293530e630fe5c39cad500f79ec73b4c4f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 122,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/specs/2026-03-21-language-agnostic-design.md": {
+      "filePath": "Understand-Anything/docs/superpowers/specs/2026-03-21-language-agnostic-design.md",
+      "contentHash": "c0ca0798482378238e8617f317ec2f31d4e5498561a6cc3ddc581e633fa56006",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 250,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/specs/2026-03-26-theme-system-design.md": {
+      "filePath": "Understand-Anything/docs/superpowers/specs/2026-03-26-theme-system-design.md",
+      "contentHash": "b364f48b35b42021bfa7bc2f607ff79a7060daa5afcf07a977449b8a8ff631d2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 416,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/specs/2026-03-27-token-reduction-design.md": {
+      "filePath": "Understand-Anything/docs/superpowers/specs/2026-03-27-token-reduction-design.md",
+      "contentHash": "ec8148fe6faff891be068c7fe463971829964531374b84f0be620a9cfe89797e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 396,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/specs/2026-03-28-understand-anything-extension-design.md": {
+      "filePath": "Understand-Anything/docs/superpowers/specs/2026-03-28-understand-anything-extension-design.md",
+      "contentHash": "029b518d20af4ecc00d1c788da1defb0acb2bbba80b4616839173af574305caa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 267,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/specs/2026-03-29-homepage-update-design.md": {
+      "filePath": "Understand-Anything/docs/superpowers/specs/2026-03-29-homepage-update-design.md",
+      "contentHash": "705825c9cfb6f0cdb48c13dc6416e78147607cc17bc2b5c42c921e9a669cb7f7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 54,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/specs/2026-04-01-business-domain-knowledge-design.md": {
+      "filePath": "Understand-Anything/docs/superpowers/specs/2026-04-01-business-domain-knowledge-design.md",
+      "contentHash": "02b30bf0f77a0c34fda069e25863c5e01e02fbed432dda24a8e36e5d90f9cf0d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 336,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/specs/2026-04-09-understand-knowledge-design.md": {
+      "filePath": "Understand-Anything/docs/superpowers/specs/2026-04-09-understand-knowledge-design.md",
+      "contentHash": "5a2f5d1bfc305bc3db8cd96a116b53102b939e9d605abf9f51799c14383a5ee4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 336,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/specs/2026-04-10-understandignore-design.md": {
+      "filePath": "Understand-Anything/docs/superpowers/specs/2026-04-10-understandignore-design.md",
+      "contentHash": "25e51e8df9d7ac10f581565ad965d3fed1e34682df787567f6dcd451913344e1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 259,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/specs/2026-05-03-graph-layout-scaling-design.md": {
+      "filePath": "Understand-Anything/docs/superpowers/specs/2026-05-03-graph-layout-scaling-design.md",
+      "contentHash": "4f2145049d29b6fc89a8375a01a9306d6c5f1867dd9f68eca740a3ed2388aaf2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 489,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/docs/superpowers/specs/2026-05-24-semantic-batching-and-output-chunking-design.md": {
+      "filePath": "Understand-Anything/docs/superpowers/specs/2026-05-24-semantic-batching-and-output-chunking-design.md",
+      "contentHash": "8b14459b655f6f5086de872eb4bb36742f0755b83dc5fe5d68fa16a7363598ed",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 588,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/eslint.config.mjs": {
+      "filePath": "Understand-Anything/eslint.config.mjs",
+      "contentHash": "9705afb648edacb1d1b446047507fc13069c6c8a31bbd4c41949ab8dc70246cb",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@eslint/js",
+          "specifiers": [
+            "eslint"
+          ]
+        },
+        {
+          "source": "typescript-eslint",
+          "specifiers": [
+            "tseslint"
+          ]
+        },
+        {
+          "source": "globals",
+          "specifiers": [
+            "globals"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 57,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/install.ps1": {
+      "filePath": "Understand-Anything/install.ps1",
+      "contentHash": "930186f900cdb10de02f7bd1256b7f954281b0fb17458f28ef1a80f7ab61addc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 237,
+      "hasStructuralAnalysis": false
+    },
+    "Understand-Anything/install.sh": {
+      "filePath": "Understand-Anything/install.sh",
+      "contentHash": "485a0bd99b731fd35cc730cb04577599f2eaa34d516d3d895a6bba209133d823",
+      "functions": [
+        {
+          "name": "platforms_table",
+          "params": [],
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "platform_ids",
+          "params": [],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "resolve_platform",
+          "params": [],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "prompt_platform",
+          "params": [],
+          "exported": false,
+          "lineCount": 30
+        },
+        {
+          "name": "clone_or_update",
+          "params": [],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "skills_root",
+          "params": [],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "list_skills",
+          "params": [],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "link_skills",
+          "params": [],
+          "exported": false,
+          "lineCount": 23
+        },
+        {
+          "name": "unlink_skills",
+          "params": [],
+          "exported": false,
+          "lineCount": 27
+        },
+        {
+          "name": "link_plugin_root",
+          "params": [],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "cmd_install",
+          "params": [],
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "cmd_uninstall",
+          "params": [],
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "cmd_update",
+          "params": [],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "usage",
+          "params": [],
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 32
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 281,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/package.json": {
+      "filePath": "Understand-Anything/package.json",
+      "contentHash": "9f6177a5f9bf5fd72d993912ad98671d4d8ed84e34da5bd2a1debffb15b4d20b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/pnpm-workspace.yaml": {
+      "filePath": "Understand-Anything/pnpm-workspace.yaml",
+      "contentHash": "4afdf6d159ef0712f8458bc24343dfb1c9f845684bb46189e919d74b3011503f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/scripts/generate-large-graph.mjs": {
+      "filePath": "Understand-Anything/scripts/generate-large-graph.mjs",
+      "contentHash": "fa5a604057cbe0566471551a353e929a1cc9315d68ffa42bb07f4e005f72114c",
+      "functions": [
+        {
+          "name": "pick",
+          "params": [
+            "arr"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "generateNodes",
+          "params": [
+            "count"
+          ],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "generateEdges",
+          "params": [
+            "nodes",
+            "edgeCount"
+          ],
+          "exported": false,
+          "lineCount": 25
+        },
+        {
+          "name": "generateLayers",
+          "params": [
+            "nodes"
+          ],
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "generateTour",
+          "params": [
+            "nodes"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "injectTier1",
+          "params": [
+            "node"
+          ],
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "injectTier2Node",
+          "params": [
+            "node"
+          ],
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "injectTier2Edge",
+          "params": [
+            "edge"
+          ],
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "injectTier3Node",
+          "params": [
+            "node"
+          ],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "injectTier3Edge",
+          "params": [
+            "edge",
+            "_validNodeIds"
+          ],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "applyMessy",
+          "params": [
+            "nodes",
+            "edges"
+          ],
+          "exported": false,
+          "lineCount": 35
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "writeFileSync",
+            "mkdirSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "resolve"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 298,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/tests/skill/understand/fixtures/scan-result-3-cliques.json": {
+      "filePath": "Understand-Anything/tests/skill/understand/fixtures/scan-result-3-cliques.json",
+      "contentHash": "ac943c3bb158c9a88bb99590d0e10b04808f85b104596160d4991a73b8340621",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 32,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/tests/skill/understand/fixtures/scan-result-large-community.json": {
+      "filePath": "Understand-Anything/tests/skill/understand/fixtures/scan-result-large-community.json",
+      "contentHash": "5b417a9f69ced0afe27fd66ba8193697a0bb39fe5893992d032f70882a1d088c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1896,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/tests/skill/understand/fixtures/scan-result-merge-respects-non-mergeable.json": {
+      "filePath": "Understand-Anything/tests/skill/understand/fixtures/scan-result-merge-respects-non-mergeable.json",
+      "contentHash": "dd667a048dd43d98953d5d861a6f1c87ec2a5f6aba79a0ef40871c2d697728e4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 233,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/tests/skill/understand/fixtures/scan-result-non-code.json": {
+      "filePath": "Understand-Anything/tests/skill/understand/fixtures/scan-result-non-code.json",
+      "contentHash": "d6605b66750a5ef2dd6437f5128e3844441c16fce831fca88d02206eb837beec",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/tests/skill/understand/fixtures/scan-result-singletons.json": {
+      "filePath": "Understand-Anything/tests/skill/understand/fixtures/scan-result-singletons.json",
+      "contentHash": "7043ff3f13f53b4297734dc526ba3f3a6dc3d813b70a0151bb01002a31bde86e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 716,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/tests/skill/understand/test_compute_batches.test.mjs": {
+      "filePath": "Understand-Anything/tests/skill/understand/test_compute_batches.test.mjs",
+      "contentHash": "777cca067baf73a06f50ef2cd4aa2eb8f43cfbbf67ed21c4afbc82e455e531dc",
+      "functions": [
+        {
+          "name": "runScript",
+          "params": [
+            "projectRoot"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "setupProject",
+          "params": [
+            "fixtureName"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "readBatches",
+          "params": [
+            "projectRoot"
+          ],
+          "exported": false,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "it",
+            "expect",
+            "beforeEach",
+            "afterEach"
+          ]
+        },
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "mkdtempSync",
+            "mkdirSync",
+            "writeFileSync",
+            "readFileSync",
+            "rmSync"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "node:child_process",
+          "specifiers": [
+            "spawnSync"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "dirname",
+            "resolve"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 603,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/tests/skill/understand/test_extract_import_map.test.mjs": {
+      "filePath": "Understand-Anything/tests/skill/understand/test_extract_import_map.test.mjs",
+      "contentHash": "b143e3cc11d830d2e1e73418cd7ea70a69c6e3a7b0a51b932c2e5e67d3fc6497",
+      "functions": [
+        {
+          "name": "setupTree",
+          "params": [
+            "files"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "runScript",
+          "params": [
+            "projectRoot",
+            "input"
+          ],
+          "exported": false,
+          "lineCount": 17
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "it",
+            "expect",
+            "afterEach"
+          ]
+        },
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "mkdtempSync",
+            "mkdirSync",
+            "writeFileSync",
+            "readFileSync",
+            "rmSync"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join",
+            "dirname",
+            "resolve"
+          ]
+        },
+        {
+          "source": "node:child_process",
+          "specifiers": [
+            "spawnSync"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 1600,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/tests/skill/understand/test_merge_batch_graphs.py": {
+      "filePath": "Understand-Anything/tests/skill/understand/test_merge_batch_graphs.py",
+      "contentHash": "4e0e3dc0d5abe7c5d5ffea15aefb586461d3f1341b98ec4bd710340d94910b16",
+      "functions": [
+        {
+          "name": "_load_module",
+          "params": [],
+          "returnType": "Any",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "_file_node",
+          "params": [
+            "path"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "classes": [
+        {
+          "name": "IsTestPathTests",
+          "methods": [
+            "test_js_ts_sibling_test_extensions",
+            "test_underscore_test_dir_with_test_extension",
+            "test_tests_directory_with_test_extension",
+            "test_go_test_files",
+            "test_python_test_files",
+            "test_java_test_files",
+            "test_kotlin_test_files",
+            "test_csharp_test_files",
+            "test_c_cpp_test_files",
+            "test_production_files_rejected",
+            "test_helper_in_tests_dir_without_test_extension_is_not_test"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 82
+        },
+        {
+          "name": "ProductionCandidatesTests",
+          "methods": [
+            "test_js_ts_sibling",
+            "test_js_ts_spec_sibling",
+            "test_underscore_tests_dir",
+            "test_mirrored_tests_tree",
+            "test_go_sibling",
+            "test_python_test_prefix",
+            "test_python_test_suffix",
+            "test_java_maven_layout",
+            "test_java_tests_suffix",
+            "test_java_it_suffix",
+            "test_kotlin_maven_layout",
+            "test_js_ts_test_subdir_walkout",
+            "test_python_in_package_tests_walkout",
+            "test_csharp_tests_subdir_mirror_to_src",
+            "test_csharp_dotnet_sibling_project_mirror",
+            "test_priority_underscore_tests_sibling_before_walkup",
+            "test_priority_mirrored_tree_sibling_before_mirror"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 120
+        },
+        {
+          "name": "LinkTestsTests",
+          "methods": [
+            "test_basic_pairing_emits_forward_edge",
+            "test_no_production_counterpart_no_edge",
+            "test_inverted_llm_edge_is_swapped_not_stripped",
+            "test_canonical_llm_edge_kept_unchanged",
+            "test_drops_test_to_test_edge",
+            "test_drops_orphan_endpoint_edge",
+            "test_dup_keeps_higher_weight_canonical",
+            "test_dup_lighter_inverted_dropped_no_swap_counted",
+            "test_dup_replaces_with_heavier_inverted",
+            "test_dup_swapped_then_canonical_heavier_clears_swapped_count",
+            "test_dup_two_inverted_keeps_heavier_swapped_once",
+            "test_drops_duplicate_canonical_edges",
+            "test_supplement_skips_pair_already_covered_by_llm",
+            "test_swap_recovers_real_world_one_test_many_production",
+            "test_unrelated_edges_pass_through",
+            "test_direction_always_forward_production_to_test",
+            "test_idempotent",
+            "test_first_matching_candidate_wins",
+            "test_does_not_match_test_to_test",
+            "test_does_not_duplicate_existing_tag",
+            "test_empty_input",
+            "test_node_without_filepath_falls_back_to_id",
+            "test_malformed_tags_is_replaced_not_crashed"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 551
+        },
+        {
+          "name": "MergeIntegrationTests",
+          "methods": [
+            "test_linker_runs_during_merge"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 48
+        },
+        {
+          "name": "NormalizeDirectionTests",
+          "methods": [
+            "test_missing_defaults_to_forward",
+            "test_valid_values_pass_through",
+            "test_case_is_normalized",
+            "test_aliases_are_mapped",
+            "test_unknown_values_fall_back_to_forward"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "MergeEdgeDirectionTests",
+          "methods": [
+            "_two_node_batch",
+            "test_missing_direction_is_persisted_as_forward",
+            "test_alias_is_canonicalized_before_dedup"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 44
+        },
+        {
+          "name": "TestMultiPart",
+          "methods": [
+            "setUp",
+            "tearDown",
+            "_write_batch",
+            "_run_merge",
+            "test_two_parts_of_one_logical_batch_merge",
+            "test_three_parts_of_one_logical_batch_merge",
+            "test_malformed_part_is_skipped_with_warning",
+            "test_mixed_single_and_multi_part",
+            "test_missing_part_emits_warning",
+            "test_stderr_report_format"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 113
+        },
+        {
+          "name": "TestUnrecognizedBatchFilename",
+          "methods": [
+            "setUp",
+            "tearDown",
+            "_write_batch",
+            "_run_merge",
+            "test_fused_filename_emits_stderr_warning",
+            "test_fused_filename_surfaces_in_report",
+            "test_recognized_batches_still_loaded",
+            "test_range_filename_also_unrecognized"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 112
+        }
+      ],
+      "imports": [
+        {
+          "source": "importlib.util",
+          "specifiers": [
+            "importlib.util"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "unittest",
+          "specifiers": [
+            "unittest"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        }
+      ],
+      "exports": [
+        "_load_module",
+        "_file_node",
+        "IsTestPathTests",
+        "ProductionCandidatesTests",
+        "LinkTestsTests",
+        "MergeIntegrationTests",
+        "NormalizeDirectionTests",
+        "MergeEdgeDirectionTests",
+        "TestMultiPart",
+        "TestUnrecognizedBatchFilename"
+      ],
+      "totalLines": 1188,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/tests/skill/understand/test_scan_project.test.mjs": {
+      "filePath": "Understand-Anything/tests/skill/understand/test_scan_project.test.mjs",
+      "contentHash": "dc7fe54b948b3a312d01eaa4136cf3a0556b61c5e9ecde42e45b6537de441de2",
+      "functions": [
+        {
+          "name": "setupTree",
+          "params": [
+            "files"
+          ],
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "runScript",
+          "params": [
+            "projectRoot"
+          ],
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "byPath",
+          "params": [
+            "output",
+            "path"
+          ],
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "it",
+            "expect",
+            "afterEach"
+          ]
+        },
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "mkdtempSync",
+            "mkdirSync",
+            "writeFileSync",
+            "readFileSync",
+            "rmSync",
+            "chmodSync",
+            "existsSync"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join",
+            "dirname",
+            "resolve"
+          ]
+        },
+        {
+          "source": "node:child_process",
+          "specifiers": [
+            "spawnSync"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 739,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/tsconfig.json": {
+      "filePath": "Understand-Anything/tsconfig.json",
+      "contentHash": "b3a11d3a2362abe4644a9547ef6d20a36d04d2f5c64d6b884b90d7997447b0da",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 17,
+      "hasStructuralAnalysis": true
+    },
+    "Understand-Anything/vitest.config.ts": {
+      "filePath": "Understand-Anything/vitest.config.ts",
+      "contentHash": "8cb606abab5fc7ac6c48f7d4a5b7fd0d291b47619625cc7570eb10f4016ab37d",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest/config",
+          "specifiers": [
+            "defineConfig"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/.remy-brand.cache.json": {
+      "filePath": "buildinghouse/.remy-brand.cache.json",
+      "contentHash": "6ac1aad751652b979d6a201ca5e4fe488b5691d5a019bb69ce019a916a2f00a3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/.remy-brand.json": {
+      "filePath": "buildinghouse/.remy-brand.json",
+      "contentHash": "b7a21b6e6b955f40827138a8707e79cd79d5363d8761ee374e4992bdca961bd3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/README.md": {
+      "filePath": "buildinghouse/README.md",
+      "contentHash": "bf2f6270deb606e79bfb724074a761097616682af9eebe5c90195af33114619c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 47,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/mindstudio.json": {
+      "filePath": "buildinghouse/mindstudio.json",
+      "contentHash": "0e0061eeb95e2653397eeb771f9c42ed4557646c2a0b1b378f2f379858e108d8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 172,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/app.md": {
+      "filePath": "buildinghouse/src/app.md",
+      "contentHash": "56b126de75722eef396547914ca026e1d0cb60ff3031a0e944a6035bdaf5f663",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/interfaces/@brand/colors.md": {
+      "filePath": "buildinghouse/src/interfaces/@brand/colors.md",
+      "contentHash": "c13167e7eed762c05f5dba73c92de72922abe3d3b34166c03dd2c0aadb1563e8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 101,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/interfaces/@brand/typography.md": {
+      "filePath": "buildinghouse/src/interfaces/@brand/typography.md",
+      "contentHash": "c40691bec3bce6854a6370dbe9d3512a4c54c0ad41d9c16b799de7ae72b48ebe",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 83,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/interfaces/@brand/visual.md": {
+      "filePath": "buildinghouse/src/interfaces/@brand/visual.md",
+      "contentHash": "1bc5804f6a663ea709aa0511458dda6ce56d29cf82def11507e6ac6944f2d648",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 173,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/interfaces/@brand/voice.md": {
+      "filePath": "buildinghouse/src/interfaces/@brand/voice.md",
+      "contentHash": "3713b049995430fdcc78e8dd4f5fe786def816c0589cab757ae0a8525319a90c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 66,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/interfaces/web.md": {
+      "filePath": "buildinghouse/src/interfaces/web.md",
+      "contentHash": "c46ec852e970d8a6b2ade3a3d634749cdcfdd0309a2f55b760eec13a21430707",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/roadmap/cad-export.md": {
+      "filePath": "buildinghouse/src/roadmap/cad-export.md",
+      "contentHash": "6b8489ed7435f369e009601885df5bec82b8e1d1c2deeba14820b8d80903acf9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/roadmap/client-portals.md": {
+      "filePath": "buildinghouse/src/roadmap/client-portals.md",
+      "contentHash": "7ba5e6936a3226297349eb17c7e815d18d0973a0a34ebd0001e11d14ca53bbdf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/roadmap/code-compliance.md": {
+      "filePath": "buildinghouse/src/roadmap/code-compliance.md",
+      "contentHash": "c6f3416f36e3c9aa6a20ee836853704be9916fd2833d3c856b8720e28a9da1d1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/roadmap/firm-branding.md": {
+      "filePath": "buildinghouse/src/roadmap/firm-branding.md",
+      "contentHash": "be2f64077f6feb4847fd0019cbb259052662525b8875b6788c2f1b74c3dff345",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/roadmap/index.json": {
+      "filePath": "buildinghouse/src/roadmap/index.json",
+      "contentHash": "1294e92b4ff3d06e6448aae173fa3439cc150fb94c703da0172f99480a39d02e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/roadmap/multi-story.md": {
+      "filePath": "buildinghouse/src/roadmap/multi-story.md",
+      "contentHash": "7e4b846b94437c8a338701679a0f4c98afbcab7f73625423d2eea414c39753b1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/roadmap/mvp.md": {
+      "filePath": "buildinghouse/src/roadmap/mvp.md",
+      "contentHash": "ce06993ae0c0c16bd73c8dd7560deba96c530e62724885f36d4aeb55982c7b35",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 78,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/roadmap/neighborhood-benchmarks.md": {
+      "filePath": "buildinghouse/src/roadmap/neighborhood-benchmarks.md",
+      "contentHash": "50507bf2d803372d66574c92990bd78560b014fe5b6c667c4a7216066a3096b7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/roadmap/parcel-lookup.md": {
+      "filePath": "buildinghouse/src/roadmap/parcel-lookup.md",
+      "contentHash": "400f3aa0b86d545d64652040a7613e75c1860d9121b67d92969a8c9b75dba5d5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/roadmap/payments.md": {
+      "filePath": "buildinghouse/src/roadmap/payments.md",
+      "contentHash": "53ce847ef830cebc049270ddedb8552b19dbf985077b5f8e68d406f313face64",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/roadmap/permit-navigator.md": {
+      "filePath": "buildinghouse/src/roadmap/permit-navigator.md",
+      "contentHash": "056c7fa0bf54dd6638bd045ff149a71b44070c80a1efd5dccab685117f42d796",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 32,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/roadmap/pitch.html": {
+      "filePath": "buildinghouse/src/roadmap/pitch.html",
+      "contentHash": "536199399d008d31cd95735b434269e8b6bb9eab402639455bfa8f281949675f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1114,
+      "hasStructuralAnalysis": false
+    },
+    "buildinghouse/src/roadmap/plan-editor.md": {
+      "filePath": "buildinghouse/src/roadmap/plan-editor.md",
+      "contentHash": "cecd87c4ea07b1de12b5637bfdb3402fecae1ff54e1f1e19cfe73ec1c5e54270",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/roadmap/plan-gallery.md": {
+      "filePath": "buildinghouse/src/roadmap/plan-gallery.md",
+      "contentHash": "deff66f51b26fde25c028300f597eec7655c1b67065148d663356ca728812cf1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/roadmap/plan-templates.md": {
+      "filePath": "buildinghouse/src/roadmap/plan-templates.md",
+      "contentHash": "42841006fec737890903628438efec30233e002eb8c0b15fff20d3419bdb3b6f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/roadmap/side-by-side-variants.md": {
+      "filePath": "buildinghouse/src/roadmap/side-by-side-variants.md",
+      "contentHash": "76269a055db2759800391e39e695f856c68b3ac3f0949375ee8485e0898e42fd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/roadmap/team-workspaces.md": {
+      "filePath": "buildinghouse/src/roadmap/team-workspaces.md",
+      "contentHash": "d58f8803d0a9c316fec32ce7a42c97b7ac4f5f7621777c54962ab0c959b76f23",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": true
+    },
+    "buildinghouse/src/roadmap/zoning-database.md": {
+      "filePath": "buildinghouse/src/roadmap/zoning-database.md",
+      "contentHash": "4276bdd9e5384745db2bcb38a1b685d097ecf1e7cb9a85a55c8a6955c277509b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "homeforge_agent_prompt.md": {
+      "filePath": "homeforge_agent_prompt.md",
+      "contentHash": "b61ae73abf9bb424c4434171907ec9a0f46fe6560ef7d3acf67504a08d3340b0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 652,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlanForge — From idea to site plan in minutes.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink: #0E1726;
+  --graphite: #1A2436;
+  --slate: #2A3447;
+  --paper: #F7F4ED;
+  --bone: #ECE7DB;
+  --signal: #2E5BFF;
+  --plot: #E8B339;
+  --concrete: #C8CCD1;
+  --sage: #A9C19A;
+  --mist: #DEE3E8;
+  --ember: #E8553A;
+}
+
+html, body {
+  height: 100svh;
+  overflow: hidden;
+  background: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.deck {
+  display: flex;
+  width: max-content;
+  height: 100svh;
+}
+
+.slide {
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 56px 64px 64px;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (max-width: 900px) {
+  .slide { padding: 56px 24px 64px; }
+}
+
+.slide-dark {
+  background:
+    radial-gradient(ellipse 80% 60% at 18% 0%, rgba(46,91,255,0.13), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 88% 100%, rgba(232,179,57,0.06), transparent 50%),
+    var(--ink);
+  color: var(--paper);
+}
+.slide-light {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, currentColor 1px, transparent 1.5px);
+  background-size: 36px 36px;
+  opacity: 0.06;
+  mask-image: radial-gradient(ellipse 80% 70% at center, black 30%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at center, black 30%, transparent 95%);
+}
+.slide-light::before { opacity: 0.08; }
+
+.slide-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+.frame {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 48px;
+  position: relative;
+  z-index: 2;
+  max-width: 1480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 900px) { .frame { margin-bottom: 32px; } }
+
+.display { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; letter-spacing: -0.04em; line-height: 0.95; }
+.heading { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; letter-spacing: -0.025em; line-height: 1.05; }
+.eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: clamp(10px, 0.85vw, 11px); font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.55; }
+.body-text { font-family: 'Inter', sans-serif; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.6; font-weight: 400; opacity: 0.78; }
+.label-mono { font-family: 'IBM Plex Mono', monospace; font-size: clamp(10px, 0.85vw, 12px); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+
+[data-reveal] { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1 !important; } }
+
+/* ─── 01 TITLE ─── */
+.s1-content { justify-content: center; align-items: center; text-align: center; }
+.s1-mark { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
+.s1-mark svg { width: clamp(40px, 4.5vw, 56px); height: auto; color: var(--paper); }
+.s1-wordmark {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(56px, 9vw, 132px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+.s1-tagline {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(28px, 4.5vw, 64px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  margin-top: 48px;
+  max-width: 14ch;
+}
+.s1-tagline em { color: var(--plot); font-style: normal; font-weight: 600; }
+.s1-sub { margin-top: 28px; opacity: 0.5; }
+
+/* ─── 02 QUESTION ─── */
+.s2-content { justify-content: center; }
+.s2-headline { font-size: clamp(60px, 13vw, 200px); margin-bottom: 56px; }
+.s2-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(14px, 1.4vw, 20px);
+  font-weight: 400;
+  max-width: 720px;
+}
+.s2-list li {
+  display: flex;
+  gap: 18px;
+  list-style: none;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(247,244,237,0.1);
+}
+.s2-list li::before { content: '→'; color: var(--plot); flex-shrink: 0; }
+.s2-list li:first-child { border-top: 1px solid rgba(247,244,237,0.1); }
+.s2-footer {
+  margin-top: auto;
+  padding-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ─── 03 GAP ─── */
+.s3-headline { font-size: clamp(48px, 8vw, 124px); max-width: 16ch; margin-bottom: 56px; }
+.s3-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; max-width: 980px; }
+@media (max-width: 768px) { .s3-grid { grid-template-columns: 1fr; gap: 24px; } }
+.s3-untilnow {
+  margin-top: auto;
+  padding-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.s3-bar { width: 80px; height: 4px; background: var(--plot); flex-shrink: 0; }
+.s3-untilnow span {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+/* ─── 04 SHIFT ─── */
+.s4-headline { font-size: clamp(72px, 13vw, 184px); margin-bottom: 64px; }
+.s4-headline em { color: var(--plot); font-style: normal; }
+.s4-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 900px) { .s4-cards { grid-template-columns: 1fr; } }
+.s4-card {
+  border: 1px solid rgba(14,23,38,0.12);
+  background: var(--bone);
+  padding: 28px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 220px;
+  color: var(--ink);
+}
+.s4-card-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: rgba(14,23,38,0.5);
+  text-transform: uppercase;
+}
+.s4-card-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.s4-card-body { font-size: 14px; line-height: 1.55; opacity: 0.7; margin-top: auto; }
+.s4-tagline {
+  margin-top: auto;
+  padding-top: 32px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(13px, 1.2vw, 16px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  text-align: center;
+}
+
+/* ─── 05 OUTPUT ─── */
+.s5-headline { font-size: clamp(36px, 5vw, 64px); margin-bottom: 28px; max-width: 24ch; }
+.s5-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+@media (max-width: 1000px) { .s5-grid { grid-template-columns: 1fr; } }
+.s5-canvas {
+  background: var(--paper);
+  border: 1px solid var(--bone);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.s5-canvas svg { width: 100%; height: 100%; max-height: 600px; display: block; }
+.s5-side { display: grid; grid-template-rows: auto 1fr; gap: 16px; min-height: 0; }
+.s5-card {
+  background: var(--bone);
+  border-radius: 14px;
+  padding: 20px;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+.s5-card-eye {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(14,23,38,0.5);
+  margin-bottom: 8px;
+}
+.s5-zone-code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 600;
+  color: var(--plot);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.s5-zone-desc { font-size: 12px; margin-top: 8px; margin-bottom: 14px; opacity: 0.65; line-height: 1.4; }
+.s5-zone-rows {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  font-size: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(14,23,38,0.08);
+}
+.s5-zone-rows .l { opacity: 0.6; }
+.s5-zone-rows .v { font-family: 'IBM Plex Mono', monospace; font-weight: 500; }
+.s5-cost-total {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(16px, 1.7vw, 22px);
+  color: var(--plot);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.s5-cost-region {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(14,23,38,0.45);
+  margin-top: 6px;
+  margin-bottom: 14px;
+}
+.s5-cost-rows {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.s5-cost-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  padding: 7px 0;
+  border-top: 1px solid rgba(14,23,38,0.06);
+  font-size: 12px;
+}
+.s5-cost-cat { opacity: 0.85; }
+.s5-cost-val { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 11px; }
+.s5-footer {
+  margin-top: 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.45;
+}
+.s5-footer .pulse { color: var(--signal); }
+
+/* ─── 06 EXPERIENCE ─── */
+.s6-headline { font-size: clamp(48px, 7vw, 100px); max-width: 16ch; margin-bottom: 56px; }
+.s6-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1280px;
+}
+@media (max-width: 900px) { .s6-grid { grid-template-columns: 1fr; } }
+.s6-card {
+  border: 1px solid rgba(247,244,237,0.12);
+  background: rgba(247,244,237,0.02);
+  padding: 28px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 220px;
+}
+.s6-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--plot);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.s6-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; letter-spacing: -0.02em; }
+.s6-body { font-size: 14px; line-height: 1.5; opacity: 0.7; }
+.s6-footer {
+  margin-top: auto;
+  padding-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.s6-free { color: var(--signal); }
+
+/* ─── 07 AUDIENCE ─── */
+.s7-headline { font-size: clamp(48px, 7vw, 100px); margin-bottom: 40px; max-width: 18ch; }
+.s7-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+@media (max-width: 768px) { .s7-grid { grid-template-columns: 1fr; } }
+.s7-card {
+  background: rgba(14,23,38,0.04);
+  border: 1px solid rgba(14,23,38,0.1);
+  border-radius: 14px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.s7-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid rgba(14,23,38,0.1);
+  padding-bottom: 14px;
+  gap: 16px;
+}
+.s7-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(22px, 2.5vw, 32px); font-weight: 600; letter-spacing: -0.02em; }
+.s7-tag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--signal); }
+.s7-body { font-size: 14px; line-height: 1.55; opacity: 0.78; }
+
+/* ─── 08 ROADMAP ─── */
+.s8-headline { font-size: clamp(56px, 9vw, 132px); margin-bottom: 56px; }
+.s8-headline em { color: var(--plot); font-style: normal; }
+.s8-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+@media (max-width: 1100px) { .s8-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .s8-grid { grid-template-columns: 1fr; } }
+.s8-pillar {
+  border: 1px solid rgba(247,244,237,0.12);
+  background: rgba(247,244,237,0.02);
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.s8-pillar-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--plot); }
+.s8-pillar-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(18px, 1.8vw, 22px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.s8-pillar-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.45; opacity: 0.78; margin-top: 4px; }
+.s8-pillar-list li { position: relative; padding-left: 16px; }
+.s8-pillar-list li::before { content: ''; position: absolute; left: 0; top: 8px; width: 8px; height: 1px; background: currentColor; opacity: 0.5; }
+
+/* ─── 09 MARKET ─── */
+.s9-headline { font-size: clamp(48px, 8vw, 116px); margin-bottom: 64px; max-width: 22ch; }
+.s9-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 900px) { .s9-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.s9-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 0;
+  border-top: 1px solid rgba(247,244,237,0.16);
+}
+.s9-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(40px, 5.5vw, 80px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+.s9-num em { color: var(--plot); font-style: normal; }
+.s9-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.6; }
+.s9-footer {
+  margin-top: auto;
+  padding-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(12px, 1.1vw, 15px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  flex-wrap: wrap;
+}
+.s9-footer .arrow { color: var(--plot); }
+.s9-footer .step { opacity: 0.6; }
+.s9-footer .step.active { opacity: 1; }
+
+/* ─── 10 CLOSING ─── */
+.s10-content { justify-content: center; }
+.s10-headline {
+  font-size: clamp(64px, 11.5vw, 192px);
+  text-align: center;
+  margin-bottom: 64px;
+}
+.s10-headline em { color: var(--plot); font-style: normal; }
+.s10-callouts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 56px;
+}
+@media (max-width: 900px) { .s10-callouts { grid-template-columns: 1fr; } }
+.s10-callout { border-top: 2px solid var(--plot); padding: 20px 0; display: flex; flex-direction: column; gap: 8px; }
+.s10-eye { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--plot); }
+.s10-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(20px, 2.4vw, 28px); font-weight: 600; letter-spacing: -0.02em; }
+.s10-body { font-size: 13px; line-height: 1.55; opacity: 0.7; }
+.s10-final { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.s10-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.s10-mark svg { width: 26px; height: 26px; color: var(--paper); }
+.s10-tag { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.5; }
+
+/* ─── nav scaffold ─── */
+.progress { position: fixed; top: 0; left: 0; right: 0; display: flex; gap: 4px; padding: 12px 16px; z-index: 100; }
+.progress-seg { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.12); overflow: hidden; transition: background 0.3s; cursor: pointer; }
+.progress-seg .fill { height: 100%; width: 0%; background: rgba(255,255,255,0.6); border-radius: 2px; transition: width 0.5s ease; }
+.progress-seg.done .fill { width: 100%; }
+.progress-seg.active .fill { width: 100%; background: var(--plot); }
+.progress.light .progress-seg { background: rgba(0,0,0,0.08); }
+.progress.light .progress-seg .fill { background: rgba(0,0,0,0.4); }
+.progress.light .progress-seg.active .fill { background: var(--plot); }
+
+.tap-zones { position: fixed; inset: 0; display: flex; z-index: 50; }
+.tap-zone { height: 100%; -webkit-tap-highlight-color: transparent; }
+.tap-prev { width: 33.333%; }
+.tap-next { width: 66.667%; }
+
+.chevron {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, opacity 0.3s;
+}
+.chevron:hover { background: rgba(255,255,255,0.22); transform: translateY(-50%) scale(1.05); }
+.chevron:active { transform: translateY(-50%) scale(0.96); }
+.chevron svg { width: 18px; height: 18px; stroke: rgba(255,255,255,0.9); stroke-width: 2; fill: none; }
+.chevron-prev { left: 16px; }
+.chevron-next { right: 16px; }
+.chevron.hidden { opacity: 0; pointer-events: none; }
+.chevron.light { background: rgba(0,0,0,0.06); }
+.chevron.light:hover { background: rgba(0,0,0,0.14); }
+.chevron.light svg { stroke: rgba(0,0,0,0.55); }
+
+@media (max-width: 768px) {
+  .chevron { width: 36px; height: 36px; }
+  .chevron svg { width: 16px; height: 16px; }
+  .chevron-prev { left: 8px; }
+  .chevron-next { right: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="deck" id="deck">
+
+  <!-- ─── 01 TITLE ─── -->
+  <div class="slide slide-dark" data-index="0">
+    <div class="frame">
+      <span class="eyebrow" data-reveal>PlanForge — Pitch — 2026</span>
+      <span class="eyebrow" data-reveal>001 / 010</span>
+    </div>
+    <div class="slide-content s1-content">
+      <div class="s1-mark" data-reveal="0.1">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="6" width="28" height="20" rx="1.5" stroke="currentColor" stroke-width="1.75"/>
+          <rect x="6" y="10" width="11" height="12" rx="0.5" fill="currentColor"/>
+          <rect x="20" y="17" width="6" height="5" rx="0.5" fill="#E8B339"/>
+        </svg>
+        <span class="s1-wordmark">PlanForge</span>
+      </div>
+      <h1 class="s1-tagline" data-reveal="0.3">From idea to site plan in <em>minutes.</em></h1>
+      <p class="s1-sub label-mono" data-reveal="0.5">Urban planning, reimagined</p>
+    </div>
+    <div class="frame">
+      <span class="eyebrow" data-reveal="0.7">→ Press space or arrow to advance</span>
+      <span class="eyebrow" data-reveal="0.7">v1.0</span>
+    </div>
+  </div>
+
+  <!-- ─── 02 QUESTION ─── -->
+  <div class="slide slide-dark" data-index="1">
+    <div class="frame">
+      <span class="eyebrow" data-reveal>002 / 010 — The Question</span>
+      <span class="eyebrow" data-reveal>Every project starts here</span>
+    </div>
+    <div class="slide-content s2-content">
+      <h1 class="display s2-headline" data-reveal>Will this even work?</h1>
+      <ul class="s2-list">
+        <li data-reveal="0.2">What fits on this lot?</li>
+        <li data-reveal="0.3">What will it cost to build?</li>
+        <li data-reveal="0.4">Does the local zoning allow it?</li>
+      </ul>
+      <div class="s2-footer">
+        <span class="body-text" style="max-width: 56ch;" data-reveal="0.5">Three questions that should take an hour. They take days. Back-and-forth with consultants, calls to the county, spreadsheets built from memory.</span>
+        <span class="label-mono plot-color" style="color: var(--plot);" data-reveal="0.6">— Before any design begins</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 03 GAP ─── -->
+  <div class="slide slide-dark" data-index="2">
+    <div class="frame">
+      <span class="eyebrow" data-reveal>003 / 010 — The Gap</span>
+      <span class="eyebrow" data-reveal>Existing tools</span>
+    </div>
+    <div class="slide-content">
+      <h1 class="display s3-headline" data-reveal>The tools weren't built for this&nbsp;moment.</h1>
+      <div class="s3-grid">
+        <p class="body-text" data-reveal="0.2">Professional planning software assumes a draftsman, a five-figure seat license, and a week to learn the interface.</p>
+        <p class="body-text" data-reveal="0.3">So architects estimate from memory. Contractors guess at setbacks. Students skip feasibility entirely and go straight to design.</p>
+      </div>
+      <div class="s3-untilnow" data-reveal="0.5">
+        <div class="s3-bar"></div>
+        <span style="color: var(--plot);">Until now.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 04 SHIFT ─── -->
+  <div class="slide slide-light" data-index="3">
+    <div class="frame">
+      <span class="eyebrow" data-reveal>004 / 010 — The Shift</span>
+      <span class="eyebrow" data-reveal>One generation</span>
+    </div>
+    <div class="slide-content">
+      <h1 class="display s4-headline" data-reveal>Describe&nbsp;it.<br><em>Get it.</em></h1>
+      <div class="s4-cards">
+        <div class="s4-card" data-reveal="0.2">
+          <span class="s4-card-num">→ Output 01</span>
+          <h3 class="s4-card-title">Labeled site plan</h3>
+          <p class="s4-card-body">Building footprints, parking, setbacks, green space, and walkways. Color-coded zones with mono dimensions and zone codes.</p>
+        </div>
+        <div class="s4-card" data-reveal="0.35">
+          <span class="s4-card-num">→ Output 02</span>
+          <h3 class="s4-card-title">Cost estimate</h3>
+          <p class="s4-card-body">Six categories — Foundation, Structure, MEP, Finishes, Site Work, Contingency — adjusted for your region with low and high ranges.</p>
+        </div>
+        <div class="s4-card" data-reveal="0.5">
+          <span class="s4-card-num">→ Output 03</span>
+          <h3 class="s4-card-title">Zoning notes</h3>
+          <p class="s4-card-body">Zone code, setback requirements, height limits, parking minimums, and permitting notes specific to the address.</p>
+        </div>
+      </div>
+      <div class="s4-tagline" data-reveal="0.7">Under a minute. <span style="color: var(--plot);">Every time.</span></div>
+    </div>
+  </div>
+
+  <!-- ─── 05 OUTPUT ─── -->
+  <div class="slide slide-light" data-index="4">
+    <div class="frame">
+      <span class="eyebrow" data-reveal>005 / 010 — The Output</span>
+      <span class="eyebrow" data-reveal>1247 OAK ST · AUSTIN, TX · R-2</span>
+    </div>
+    <div class="slide-content">
+      <h2 class="heading s5-headline" data-reveal>Three outputs. <span style="color: var(--plot);">One generation.</span></h2>
+      <div class="s5-grid">
+        <div class="s5-canvas" data-reveal="0.2">
+          <svg viewBox="0 0 800 540" xmlns="http://www.w3.org/2000/svg" style="font-family: 'IBM Plex Mono', monospace;">
+            <!-- dimension lines (top) -->
+            <g stroke="#0E1726" stroke-opacity="0.55" stroke-width="0.75" fill="none">
+              <line x1="40" y1="20" x2="760" y2="20"/>
+              <line x1="40" y1="14" x2="40" y2="26"/>
+              <line x1="760" y1="14" x2="760" y2="26"/>
+            </g>
+            <text x="400" y="14" text-anchor="middle" font-size="10" fill="#0E1726" fill-opacity="0.7" letter-spacing="0.06em">180' 0"</text>
+            <!-- dimension lines (right) -->
+            <g stroke="#0E1726" stroke-opacity="0.55" stroke-width="0.75" fill="none">
+              <line x1="780" y1="40" x2="780" y2="500"/>
+              <line x1="774" y1="40" x2="786" y2="40"/>
+              <line x1="774" y1="500" x2="786" y2="500"/>
+            </g>
+            <text x="780" y="266" text-anchor="middle" font-size="10" fill="#0E1726" fill-opacity="0.7" letter-spacing="0.06em" transform="rotate(90, 780, 266)">120' 0"</text>
+
+            <!-- property boundary -->
+            <rect x="40" y="40" width="720" height="460" fill="none" stroke="#0E1726" stroke-width="2" vector-effect="non-scaling-stroke"/>
+            <!-- setback (dashed) -->
+            <rect x="70" y="70" width="660" height="400" fill="none" stroke="#2A3447" stroke-opacity="0.7" stroke-width="1.5" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>
+
+            <!-- building -->
+            <g>
+              <rect x="110" y="120" width="290" height="220" fill="#C8CCD1" stroke="#0E1726" stroke-opacity="0.8" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+              <text x="255" y="234" text-anchor="middle" font-size="11" fill="#0E1726" fill-opacity="0.78" letter-spacing="0.1em" font-weight="500">BUILDING</text>
+            </g>
+
+            <!-- parking lot -->
+            <g>
+              <rect x="440" y="120" width="290" height="140" fill="#E8B339" fill-opacity="0.7" vector-effect="non-scaling-stroke"/>
+              <!-- stripes -->
+              <g stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.85">
+                <line x1="466" y1="125" x2="466" y2="255"/>
+                <line x1="492" y1="125" x2="492" y2="255"/>
+                <line x1="518" y1="125" x2="518" y2="255"/>
+                <line x1="544" y1="125" x2="544" y2="255"/>
+                <line x1="570" y1="125" x2="570" y2="255"/>
+                <line x1="596" y1="125" x2="596" y2="255"/>
+                <line x1="622" y1="125" x2="622" y2="255"/>
+                <line x1="648" y1="125" x2="648" y2="255"/>
+                <line x1="674" y1="125" x2="674" y2="255"/>
+                <line x1="700" y1="125" x2="700" y2="255"/>
+              </g>
+              <text x="585" y="195" text-anchor="middle" font-size="11" fill="#0E1726" fill-opacity="0.78" letter-spacing="0.1em" font-weight="500">PARKING</text>
+            </g>
+
+            <!-- green / landscape -->
+            <g>
+              <rect x="440" y="290" width="290" height="120" fill="#A9C19A" fill-opacity="0.7" vector-effect="non-scaling-stroke"/>
+              <circle cx="475" cy="338" r="8" fill="#7E9A6C" stroke="#5A7651" stroke-width="1"/>
+              <circle cx="520" cy="360" r="9" fill="#7E9A6C" stroke="#5A7651" stroke-width="1"/>
+              <circle cx="568" cy="332" r="7" fill="#7E9A6C" stroke="#5A7651" stroke-width="1"/>
+              <circle cx="618" cy="358" r="9" fill="#7E9A6C" stroke="#5A7651" stroke-width="1"/>
+              <circle cx="668" cy="336" r="8" fill="#7E9A6C" stroke="#5A7651" stroke-width="1"/>
+              <circle cx="710" cy="372" r="7" fill="#7E9A6C" stroke="#5A7651" stroke-width="1"/>
+              <text x="585" y="386" text-anchor="middle" font-size="10" fill="#0E1726" fill-opacity="0.7" letter-spacing="0.1em" font-weight="500">GREEN SPACE</text>
+            </g>
+
+            <!-- walkway -->
+            <g>
+              <rect x="110" y="430" width="620" height="22" fill="#DEE3E8" stroke="#2A3447" stroke-opacity="0.4" stroke-width="1" vector-effect="non-scaling-stroke"/>
+              <text x="420" y="446" text-anchor="middle" font-size="9" fill="#0E1726" fill-opacity="0.6" letter-spacing="0.1em">WALKWAY</text>
+            </g>
+
+            <!-- address pin -->
+            <g>
+              <circle cx="170" cy="400" r="11" fill="none" stroke="#2E5BFF" stroke-width="1" stroke-opacity="0.5"/>
+              <circle cx="170" cy="400" r="6" fill="#2E5BFF" stroke="#F7F4ED" stroke-width="2"/>
+            </g>
+
+            <!-- north arrow -->
+            <g transform="translate(60, 482)">
+              <circle cx="0" cy="0" r="14" fill="#F7F4ED" stroke="#0E1726" stroke-width="0.75"/>
+              <path d="M 0 -9 L 4 7 L 0 4 L -4 7 Z" fill="#0E1726"/>
+              <text x="0" y="-18" text-anchor="middle" font-size="9" fill="#0E1726" letter-spacing="0.08em">N</text>
+            </g>
+
+            <!-- scale bar -->
+            <g transform="translate(640, 482)">
+              <rect x="0" y="-3" width="20" height="6" fill="#0E1726"/>
+              <rect x="20" y="-3" width="20" height="6" fill="none" stroke="#0E1726" stroke-width="1"/>
+              <rect x="40" y="-3" width="20" height="6" fill="#0E1726"/>
+              <rect x="60" y="-3" width="20" height="6" fill="none" stroke="#0E1726" stroke-width="1"/>
+              <text x="0" y="16" font-size="8" fill="#0E1726" fill-opacity="0.7" letter-spacing="0.06em">0</text>
+              <text x="80" y="16" text-anchor="end" font-size="8" fill="#0E1726" fill-opacity="0.7" letter-spacing="0.06em">40 FT</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="s5-side">
+          <div class="s5-card" data-reveal="0.4">
+            <span class="s5-card-eye">Zoning · 1247 Oak St</span>
+            <span class="s5-zone-code">R-2</span>
+            <p class="s5-zone-desc">Single-family residential, medium density.</p>
+            <div class="s5-zone-rows">
+              <span class="l">Front setback</span><span class="v">25' 0"</span>
+              <span class="l">Rear setback</span><span class="v">20' 0"</span>
+              <span class="l">Side setback</span><span class="v">10' 0"</span>
+              <span class="l">Max height</span><span class="v">35' 0"</span>
+              <span class="l">Lot coverage</span><span class="v">45% MAX</span>
+              <span class="l">Parking min</span><span class="v">2 / UNIT</span>
+            </div>
+          </div>
+
+          <div class="s5-card" data-reveal="0.55">
+            <span class="s5-card-eye">Total estimate</span>
+            <span class="s5-cost-total">$1,247,500 — $1,683,100</span>
+            <span class="s5-cost-region">Pricing for Austin, TX (+12% vs nat'l)</span>
+            <div class="s5-cost-rows">
+              <div class="s5-cost-row"><span class="s5-cost-cat">Foundation</span><span class="s5-cost-val">$148K — 201K</span></div>
+              <div class="s5-cost-row"><span class="s5-cost-cat">Structure</span><span class="s5-cost-val">$324K — 437K</span></div>
+              <div class="s5-cost-row"><span class="s5-cost-cat">MEP</span><span class="s5-cost-val">$211K — 285K</span></div>
+              <div class="s5-cost-row"><span class="s5-cost-cat">Finishes</span><span class="s5-cost-val">$262K — 354K</span></div>
+              <div class="s5-cost-row"><span class="s5-cost-cat">Site work</span><span class="s5-cost-val">$162K — 218K</span></div>
+              <div class="s5-cost-row"><span class="s5-cost-cat">Contingency</span><span class="s5-cost-val">$140K — 188K</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="s5-footer" data-reveal="0.7"><span class="pulse">●</span>&nbsp;&nbsp;Cross-panel illumination — hover a cost line, the canvas zone lights up. The three panels are one connected document.</div>
+    </div>
+  </div>
+
+  <!-- ─── 06 EXPERIENCE ─── -->
+  <div class="slide slide-dark" data-index="5">
+    <div class="frame">
+      <span class="eyebrow" data-reveal>006 / 010 — The Experience</span>
+      <span class="eyebrow" data-reveal>Figma meets construction SaaS</span>
+    </div>
+    <div class="slide-content">
+      <h1 class="display s6-headline" data-reveal>A tool professionals would <span style="color: var(--plot);">pay for.</span></h1>
+      <div class="s6-grid">
+        <div class="s6-card" data-reveal="0.2">
+          <span class="s6-num">01</span>
+          <h3 class="s6-title">Dashboard</h3>
+          <p class="s6-body">Grid of plan thumbnails. Each card shows lot size, cost range, and zone code at a glance. Click a card and the thumbnail expands smoothly into the full three-panel view.</p>
+        </div>
+        <div class="s6-card" data-reveal="0.35">
+          <span class="s6-num">02</span>
+          <h3 class="s6-title">History</h3>
+          <p class="s6-body">Regenerate with new inputs. Every previous generation archived in the sidebar. Hover a past version to ghost-overlay it on the canvas. Changes tracked, never lost.</p>
+        </div>
+        <div class="s6-card" data-reveal="0.5">
+          <span class="s6-num">03</span>
+          <h3 class="s6-title">Export &amp; share</h3>
+          <p class="s6-body">A 4-page branded PDF report — cover, plan, costs, zoning. Public read-only links for clients. The "Built with PlanForge" footer becomes the growth loop.</p>
+        </div>
+      </div>
+      <div class="s6-footer">
+        <span class="s6-free" data-reveal="0.7">→ Free for your first 3 projects · No credit card</span>
+        <span style="opacity: 0.5;" data-reveal="0.75">Web · Desktop-first · Mobile responsive</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 07 AUDIENCE ─── -->
+  <div class="slide slide-light" data-index="6">
+    <div class="frame">
+      <span class="eyebrow" data-reveal>007 / 010 — Audience</span>
+      <span class="eyebrow" data-reveal>Beginning of the project</span>
+    </div>
+    <div class="slide-content">
+      <h1 class="display s7-headline" data-reveal>Four audiences. <span style="color: var(--plot);">One tool.</span></h1>
+      <div class="s7-grid">
+        <div class="s7-card" data-reveal="0.2">
+          <div class="s7-head"><span class="s7-name">Architects</span><span class="s7-tag">Massing &amp; Feasibility</span></div>
+          <p class="s7-body">Test three lot configurations in the time it used to take to sketch one. Use the PDF as a client-ready deliverable for early-stage conversations.</p>
+        </div>
+        <div class="s7-card" data-reveal="0.3">
+          <div class="s7-head"><span class="s7-name">Students</span><span class="s7-tag">Coursework → Practice</span></div>
+          <p class="s7-body">Real zoning constraints on real lots, with real cost data. The kind of tool that makes urban planning coursework connect to professional practice. Free to start.</p>
+        </div>
+        <div class="s7-card" data-reveal="0.4">
+          <div class="s7-head"><span class="s7-name">Contractors</span><span class="s7-tag">Pre-Bid Check</span></div>
+          <p class="s7-body">Quick feasibility check before bidding a project or walking into a client meeting. Know the cost range before the conversation. Know the zoning before the site visit.</p>
+        </div>
+        <div class="s7-card" data-reveal="0.5">
+          <div class="s7-head"><span class="s7-name">Developers</span><span class="s7-tag">Parcel Triage</span></div>
+          <p class="s7-body">Three minutes of PlanForge can tell you whether a deal is worth pursuing — before three weeks of due diligence, before taking it to a lender or partner.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 08 ROADMAP ─── -->
+  <div class="slide slide-dark" data-index="7">
+    <div class="frame">
+      <span class="eyebrow" data-reveal>008 / 010 — Where It's Going</span>
+      <span class="eyebrow" data-reveal>v1 is the floor</span>
+    </div>
+    <div class="slide-content">
+      <h1 class="display s8-headline" data-reveal>This is the <em>beginning.</em></h1>
+      <div class="s8-grid">
+        <div class="s8-pillar" data-reveal="0.15">
+          <span class="s8-pillar-num">→ 01</span>
+          <h3 class="s8-pillar-title">Living document</h3>
+          <ul class="s8-pillar-list">
+            <li>Drag zones to refine</li>
+            <li>Floor counts and FAR</li>
+            <li>Side-by-side variants</li>
+            <li>Layered DXF for AutoCAD</li>
+          </ul>
+        </div>
+        <div class="s8-pillar" data-reveal="0.3">
+          <span class="s8-pillar-num">→ 02</span>
+          <h3 class="s8-pillar-title">Verified zoning</h3>
+          <ul class="s8-pillar-list">
+            <li>Live municipal data</li>
+            <li>Line-by-line compliance check</li>
+            <li>Permit checklist by agency</li>
+            <li>Filing timeline estimates</li>
+          </ul>
+        </div>
+        <div class="s8-pillar" data-reveal="0.45">
+          <span class="s8-pillar-num">→ 03</span>
+          <h3 class="s8-pillar-title">Platform</h3>
+          <ul class="s8-pillar-list">
+            <li>Team workspaces for firms</li>
+            <li>Firm-branded PDF exports</li>
+            <li>Client portals, no account</li>
+            <li>One link, all the plans</li>
+          </ul>
+        </div>
+        <div class="s8-pillar" data-reveal="0.6">
+          <span class="s8-pillar-num">→ 04</span>
+          <h3 class="s8-pillar-title">Community</h3>
+          <ul class="s8-pillar-list">
+            <li>Public gallery of plans</li>
+            <li>Curated starter templates</li>
+            <li>Real market benchmarks</li>
+            <li>Searchable by city &amp; type</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 09 MARKET ─── -->
+  <div class="slide slide-dark" data-index="8">
+    <div class="frame">
+      <span class="eyebrow" data-reveal>009 / 010 — The Market</span>
+      <span class="eyebrow" data-reveal>US, 2025</span>
+    </div>
+    <div class="slide-content">
+      <h1 class="display s9-headline" data-reveal>Every project starts with a <span style="color: var(--plot);">sketch.</span></h1>
+      <div class="s9-stats">
+        <div class="s9-stat" data-reveal="0.15">
+          <span class="s9-num"><em>116K</em></span>
+          <span class="s9-label">Licensed architects</span>
+        </div>
+        <div class="s9-stat" data-reveal="0.25">
+          <span class="s9-num"><em>770K</em></span>
+          <span class="s9-label">General contractors</span>
+        </div>
+        <div class="s9-stat" data-reveal="0.35">
+          <span class="s9-num"><em>30K</em></span>
+          <span class="s9-label">Planning students / yr</span>
+        </div>
+        <div class="s9-stat" data-reveal="0.45">
+          <span class="s9-num"><em>$2.1T</em></span>
+          <span class="s9-label">US construction starts</span>
+        </div>
+      </div>
+      <div class="s9-footer">
+        <span data-reveal="0.6" style="opacity: 0.7; max-width: 60ch;">Each project begins with a feasibility sketch. That sketch currently takes days. PlanForge makes it take minutes — and cost nothing to start.</span>
+      </div>
+      <div class="s9-footer" style="margin-top: 24px; padding-top: 0;">
+        <span class="step active" data-reveal="0.7">FREE TIER</span>
+        <span class="arrow" data-reveal="0.75">→</span>
+        <span class="step active" data-reveal="0.8">PRO</span>
+        <span class="arrow" data-reveal="0.85">→</span>
+        <span class="step active" data-reveal="0.9">TEAMS</span>
+        <span class="step" data-reveal="0.95" style="opacity: 0.4;">· user → professional → firm</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 10 CLOSING ─── -->
+  <div class="slide slide-dark" data-index="9">
+    <div class="frame">
+      <span class="eyebrow" data-reveal>010 / 010 — Closing</span>
+      <span class="eyebrow" data-reveal>End of deck</span>
+    </div>
+    <div class="slide-content s10-content">
+      <h1 class="display s10-headline" data-reveal>Plan your first site <em>today.</em></h1>
+      <div class="s10-callouts">
+        <div class="s10-callout" data-reveal="0.2">
+          <span class="s10-eye">→ Free to start</span>
+          <h3 class="s10-title">No credit card</h3>
+          <p class="s10-body">Three projects included on the free tier. Sign up with email, get a verification code, generate your first plan.</p>
+        </div>
+        <div class="s10-callout" data-reveal="0.35">
+          <span class="s10-eye">→ Under a minute</span>
+          <h3 class="s10-title">One generation</h3>
+          <p class="s10-body">Site plan, cost estimate, and zoning notes in a single pass. Three outputs, one connected document.</p>
+        </div>
+        <div class="s10-callout" data-reveal="0.5">
+          <span class="s10-eye">→ For professionals</span>
+          <h3 class="s10-title">Built for the field</h3>
+          <p class="s10-body">Architects, contractors, developers, students. Pro tier unlocks unlimited projects, CAD export, and team workspaces.</p>
+        </div>
+      </div>
+      <div class="s10-final">
+        <div class="s10-mark" data-reveal="0.7">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="6" width="28" height="20" rx="1.5" stroke="currentColor" stroke-width="1.75"/>
+            <rect x="6" y="10" width="11" height="12" rx="0.5" fill="currentColor"/>
+            <rect x="20" y="17" width="6" height="5" rx="0.5" fill="#E8B339"/>
+          </svg>
+          <span>PlanForge</span>
+        </div>
+        <span class="s10-tag" data-reveal="0.8">From idea to site plan in minutes.</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="tap-zones">
+  <div class="tap-zone tap-prev" id="tapPrev"></div>
+  <div class="tap-zone tap-next" id="tapNext"></div>
+</div>
+
+<div class="chevron chevron-prev hidden" id="chevronPrev">
+  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+</div>
+<div class="chevron chevron-next" id="chevronNext">
+  <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"></polyline></svg>
+</div>
+
+<script>
+(function() {
+  const deck = document.getElementById('deck');
+  const slides = document.querySelectorAll('.slide');
+  const totalSlides = slides.length;
+  let current = 0;
+  let isAnimating = false;
+
+  const tapPrev = document.getElementById('tapPrev');
+  const tapNext = document.getElementById('tapNext');
+  const progress = document.getElementById('progress');
+  const chevronPrev = document.getElementById('chevronPrev');
+  const chevronNext = document.getElementById('chevronNext');
+
+  for (let i = 0; i < totalSlides; i++) {
+    const seg = document.createElement('div');
+    seg.className = 'progress-seg' + (i === 0 ? ' active' : '');
+    seg.innerHTML = '<div class="fill"></div>';
+    seg.addEventListener('click', () => goTo(i));
+    progress.appendChild(seg);
+  }
+
+  function updateNav() {
+    const segs = progress.querySelectorAll('.progress-seg');
+    segs.forEach((s, i) => {
+      s.classList.toggle('done', i < current);
+      s.classList.toggle('active', i === current);
+    });
+
+    chevronPrev.classList.toggle('hidden', current === 0);
+    chevronNext.classList.toggle('hidden', current === totalSlides - 1);
+
+    const s = slides[current];
+    const isLight = s.classList.contains('slide-light');
+    progress.classList.toggle('light', isLight);
+    chevronPrev.classList.toggle('light', isLight);
+    chevronNext.classList.toggle('light', isLight);
+  }
+
+  const revealed = new Set();
+  function revealSlide(index) {
+    if (revealed.has(index)) return;
+    revealed.add(index);
+    const els = slides[index].querySelectorAll('[data-reveal]');
+    els.forEach((el, i) => {
+      const delay = (parseFloat(el.dataset.reveal) || 0) + i * 0.03;
+      gsap.fromTo(el,
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.55, delay, ease: 'power2.out' }
+      );
+    });
+  }
+
+  function goTo(index) {
+    if (index === current || isAnimating || index < 0) return;
+    if (index >= totalSlides) {
+      window.parent.postMessage({ type: 'pitch-deck-complete' }, '*');
+      return;
+    }
+    isAnimating = true;
+    current = index;
+    updateNav();
+
+    gsap.to(deck, {
+      x: -current * window.innerWidth,
+      duration: 0.45,
+      ease: 'power2.inOut',
+      onComplete: () => {
+        revealSlide(current);
+        isAnimating = false;
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); goTo(current - 1); }
+  });
+
+  tapPrev.addEventListener('click', () => goTo(current - 1));
+  tapNext.addEventListener('click', () => goTo(current + 1));
+  chevronPrev.addEventListener('click', (e) => { e.stopPropagation(); goTo(current - 1); });
+  chevronNext.addEventListener('click', (e) => { e.stopPropagation(); goTo(current + 1); });
+
+  let touchStartX = 0, touchStartY = 0, touchLocked = false;
+  document.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    touchLocked = false;
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (touchLocked) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) < 50 || Math.abs(dy) > Math.abs(dx)) return;
+    if (dx < 0) goTo(current + 1);
+    else goTo(current - 1);
+  }, { passive: true });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => gsap.set(deck, { x: -current * window.innerWidth }), 100);
+  });
+
+  gsap.set(deck, { x: 0 });
+  updateNav();
+  revealSlide(0);
+})();
+</script>
+
+</body>
+</html>

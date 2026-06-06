@@ -1,0 +1,47 @@
+{
+  "pitch": "src/roadmap/pitch.html",
+  "lanes": [
+    {
+      "name": "The Living Plan",
+      "narrative": "Turn the instant AI draft into a document you can iterate on — editable zones, multiple floors, layout variants, and a DXF export that takes the plan into real CAD workflows.",
+      "items": [
+        "parcel-lookup.md",
+        "plan-editor.md",
+        "multi-story.md",
+        "side-by-side-variants.md",
+        "cad-export.md"
+      ]
+    },
+    {
+      "name": "Zoning Intelligence",
+      "narrative": "Replace AI-estimated codes with authoritative municipal data, then build on that foundation: real compliance checks and a city-specific permit checklist.",
+      "items": [
+        "zoning-database.md",
+        "code-compliance.md",
+        "permit-navigator.md"
+      ]
+    },
+    {
+      "name": "Pro & Teams",
+      "narrative": "Build the commercial platform that converts individual users into paying firms — real billing, shared workspaces, firm-branded exports, and client portals.",
+      "items": [
+        "payments.md",
+        "team-workspaces.md",
+        "firm-branding.md",
+        "client-portals.md"
+      ]
+    },
+    {
+      "name": "Community & Discovery",
+      "narrative": "Make the best plans publicly discoverable, give new users a running start with curated templates, and surface market benchmarks from the data PlanForge accumulates.",
+      "items": [
+        "plan-gallery.md",
+        "plan-templates.md",
+        "neighborhood-benchmarks.md"
+      ]
+    }
+  ],
+  "standalone": [
+    "mvp.md"
+  ]
+}
